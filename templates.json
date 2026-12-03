@@ -67,7 +67,7 @@
   {
     "id": "10-growing-ladder",
     "name": "Growing ladder",
-    "description": "Heavy soft serif stacked tight; every word is bigger than the one before and the phrase lands on one giant word that fills the picture.",
+    "description": "Heavy flared serif rows grow through the phrase and land on one giant word at the bottom of the picture; short words share a row.",
     "timing": "word by word; size climbs through the phrase",
     "frame": "letterbox"
   },

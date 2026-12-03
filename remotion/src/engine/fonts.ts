@@ -39,6 +39,7 @@ import { loadFont as rubikMonoOne } from '@remotion/google-fonts/RubikMonoOne';
 import { loadFont as bodoni } from '@remotion/google-fonts/BodoniModa';
 import { loadFont as bungee } from '@remotion/google-fonts/Bungee';
 import { loadFont as kalam } from '@remotion/google-fonts/Kalam';
+import { loadFont as rakkas } from '@remotion/google-fonts/Rakkas';
 
 const subsets = ['latin', 'latin-ext'];
 type Loaded = { fontFamily: string; waitUntilDone: () => Promise<unknown> };
@@ -85,6 +86,7 @@ const REG: Record<string, () => Loaded> = {
   bodoni: () => L(bodoni)(undefined, { weights: ['500', '700'], subsets }),
   bungee: () => L(bungee)('normal', { weights: ['400'], subsets }),
   kalam: () => L(kalam)('normal', { weights: ['300', '400'], subsets }),
+  rakkas: () => L(rakkas)('normal', { weights: ['400'], subsets }),
 };
 
 export type FontKey = keyof typeof REG;

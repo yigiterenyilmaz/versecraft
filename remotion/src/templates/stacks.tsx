@@ -149,104 +149,106 @@ const Speech: React.FC<EditProps> = (props) => {
   );
 };
 
-/** 10 — growing ladder: every word is bigger than the one before and the phrase lands on one giant word.
- *  Small neighbours share a row ("If I", "Tell My"), rows sit tight, the last word fills the picture's width. */
-type Rung = { words: { w: WordRef; text: string; size: number }[]; height: number };
-const LADDER_FONT = { fontWeight: '900' as const };
+/** 10 — growing ladder, measured frame by frame from the reference.
+ *  Rows of a heavy flared serif get bigger as the phrase goes on, the last word lands huge at the bottom of the picture.
+ *  Short words ride on the row before ("If I", "Tell My", "Mother I'm"). Phrases alternate between two placements:
+ *   A: rows centred on an axis that drifts left (41% → 35% of the width), giant word centred at 35.5%
+ *   B: rows left-aligned at 53% of the width, giant word right-aligned to the edge
+ *  Sizes are cap heights as a share of the picture height: early rows 8%, the row before the giant 13%,
+ *  the giant as wide as 60% of the picture (at most 40% of its height). */
+const CAP = 0.68; // Rakkas cap height / font size
 const titleCase = (s: string, lang?: string) => (s ? upper(s.slice(0, 1), lang) + s.slice(1) : s);
+type Placed = { w: WordRef; text: string; x: number; base: number; size: number };
 
-const ladderLayout = (p: Phrase, family: string, r: Region, lang?: string) => {
+const ladderLayout = (p: Phrase, family: string, r: Region, lang?: string): Placed[] => {
+  const width = (text: string, size: number) => measureText({ text, fontFamily: family, fontSize: size, fontWeight: '400' }).width;
   const n = p.words.length;
-  const meas = (text: string, size: number) => measureText({ text, fontFamily: family, fontSize: size, ...LADDER_FONT }).width;
-  const base = r.h * 0.13;
-  const maxW = r.w * 0.9;
-  // sizes climb through the phrase; a stressed word on the way up takes an extra step
-  const sizes: number[] = [];
-  p.words.forEach((w, i) => {
-    if (i === n - 1) return;
-    const k = n > 1 ? i / (n - 1) : 0;
-    const s = base * (1 + 1.3 * Math.pow(k, 1.4)) * (w.emph >= 1 ? 1.15 : 1);
-    sizes.push(Math.max(s, sizes[i - 1] ?? 0));
+  const texts = p.words.map((w) => titleCase(w.text, lang));
+  // rows: a short word (I, my, I'm) joins the row before; the last word always gets its own
+  const rows: number[][] = [];
+  texts.forEach((t, i) => {
+    const cur = rows[rows.length - 1];
+    if (cur && i < n - 1 && t.length <= 3 && cur.reduce((a, j) => a + texts[j].length, 0) + t.length <= 10) cur.push(i);
+    else rows.push([i]);
   });
-  const last = p.words[n - 1];
-  const lastText = titleCase(last.text, lang);
-  // the giant: as wide as the picture allows, never shorter than half the picture
-  const giant = Math.max((sizes[n - 2] ?? base) * 1.6, Math.min((100 * r.w * 0.8) / Math.max(1, meas(lastText, 100)), r.h * 0.5));
-  sizes.push(giant);
-  // rows: a small word shares the row before it when they are about the same size and short together
-  const rungs: Rung[] = [];
-  p.words.forEach((w, i) => {
-    const text = titleCase(w.text, lang);
-    const cur = rungs[rungs.length - 1];
-    const chars = cur ? cur.words.reduce((a, x) => a + x.text.length, 0) : 0;
-    const prev = cur?.words[cur.words.length - 1];
-    // short words (I, my, I'm) ride on the row before, like "If I", "Tell My", "Mother I'm"
-    if (cur && i < n - 1 && prev && text.length <= 3 && sizes[i] / prev.size < 1.45 && chars + text.length <= 10) cur.words.push({ w, text, size: sizes[i] });
-    else rungs.push({ words: [{ w, text, size: sizes[i] }], height: 0 });
+  const k = rows.length - 1; // index of the giant row
+  // cap height per word
+  const cap: number[] = [];
+  rows.forEach((row, ri) => {
+    let c: number;
+    if (ri === k) {
+      const fs = (r.w * 0.6) / Math.max(1, width(texts[row[0]], 100) / 100);
+      c = Math.min(fs * CAP, r.h * 0.4, ((r.w * 0.94) / Math.max(1, width(texts[row[0]], 100) / 100)) * CAP);
+    } else {
+      c = ri === k - 1 ? r.h * 0.13 : r.h * 0.08;
+    }
+    // early rows keep one size ("If I", "Tell My"); the row before the giant grows inside ("Mother I'm")
+    row.forEach((j, q) => (cap[j] = row.length > 1 && ri === k - 1 ? c * (0.86 + 0.14 * (q / (row.length - 1))) : c));
   });
-  // keep every row inside the picture
-  rungs.forEach((g) => {
-    const width = g.words.reduce((a, x) => a + meas(x.text, x.size), 0) + (g.words.length - 1) * g.words[0].size * 0.22;
-    const fit = width > maxW ? maxW / width : 1;
-    g.words.forEach((x) => (x.size *= fit));
-    g.height = Math.max(...g.words.map((x) => x.size)) * 0.84;
+  // vertical: the giant's baseline sits near the bottom, the rows above stack up tight
+  const gap = r.h * 0.016;
+  const rowCap = rows.map((row) => Math.max(...row.map((j) => cap[j])));
+  const base: number[] = [];
+  base[k] = r.h * 0.94;
+  // the giant tucks up into the row above it (its ascenders sit beside that row's words)
+  for (let ri = k - 1; ri >= 0; ri--) base[ri] = base[ri + 1] - rowCap[ri + 1] - (ri === k - 1 ? -r.h * 0.04 : gap);
+  // too tall for the picture: shrink everything around the bottom line
+  const top = base[0] - rowCap[0];
+  const fit = top < r.h * 0.04 ? (base[k] - r.h * 0.04) / (base[k] - top) : 1;
+  if (fit < 1) {
+    for (let j = 0; j < n; j++) cap[j] *= fit;
+    for (let ri = 0; ri < k; ri++) base[ri] = base[k] - (base[k] - base[ri]) * fit;
+  }
+  // horizontal
+  const modeB = p.i % 2 === 1;
+  const minX = r.w * 0.03;
+  const maxX = r.w * 0.97;
+  const out: Placed[] = [];
+  rows.forEach((row, ri) => {
+    const sizes = row.map((j) => cap[j] / CAP);
+    const ws = row.map((j, q) => width(texts[j], sizes[q]));
+    const space = Math.min(...sizes) * 0.22;
+    const total = ws.reduce((a, b) => a + b, 0) + space * (row.length - 1);
+    let x: number;
+    if (ri === k) x = modeB ? maxX - total : r.w * 0.355 - total / 2;
+    else x = modeB ? r.w * 0.53 : r.w * (0.41 - 0.03 * ri) - total / 2;
+    x = Math.max(minX, Math.min(x, maxX - total));
+    row.forEach((j, q) => {
+      out.push({ w: p.words[j], text: texts[j], x, base: base[ri], size: sizes[q] });
+      x += ws[q] + space;
+    });
   });
-  // and the whole ladder inside its height
-  const total = rungs.reduce((a, g) => a + g.height, 0);
-  const fitH = Math.min(1, (r.h * 0.94) / total);
-  if (fitH < 1) rungs.forEach((g) => ((g.height *= fitH), g.words.forEach((x) => (x.size *= fitH))));
-  return { rungs, height: total * fitH };
+  return out;
 };
 
 const Ladder: React.FC<EditProps> = (props) => {
-  const { ready, f } = useFonts(['fraunces']);
+  const { ready, f } = useFonts(['rakkas']);
   const t = useTime();
   const ly = props.lyrics;
   const ps = React.useMemo(() => phrases(ly, { maxWords: 5, maxChars: 26, gap: 0.45 }), [ly]);
   const p = ready ? currentPhrase(ps, t) : null;
-  return <Stage props={props} frame="letterbox">{p ? <LadderBody p={p} family={f.fraunces} lang={ly.lang} t={t} /> : null}</Stage>;
+  return <Stage props={props} frame="letterbox">{p ? <LadderBody p={p} family={f.rakkas} lang={ly.lang} t={t} /> : null}</Stage>;
 };
 
 // rendered inside the Stage, so the region is the picture (letterbox, or whatever frame the user picked)
 const LadderBody: React.FC<{ p: Phrase; family: string; lang?: string; t: number }> = ({ p, family, lang, t }) => {
   const r = useRegion();
-  const fps = useVideoConfig().fps;
-  // the layout is worked out for the whole phrase, so words appear in place and nothing jumps
-  const lay = React.useMemo(() => ladderLayout(p, family, r, lang), [p, family, r, lang]);
-  const f = { fraunces: family };
-  const align = p.i % 2 === 0 ? 'center' : 'flex-end';
-  const top = r.y + Math.max(r.h * 0.03, (r.h - lay.height) * 0.72);
-  let y = top;
+  // laid out for the whole phrase, so every word appears in its final place (hard cuts, like the reference)
+  const placed = React.useMemo(() => ladderLayout(p, family, r, lang), [p, family, r, lang]);
   return (
-    <>
-      {lay.rungs.map((g, gi) => {
-        const row = (
-          <div
-            key={gi}
-            style={{ position: 'absolute', left: r.x + r.w * 0.05, width: r.w * 0.9, top: y, height: g.height, display: 'flex', justifyContent: align, alignItems: 'flex-end', gap: g.words[0].size * 0.22 }}
-          >
-            {g.words.map(({ w, text, size }) => {
-              const on = t >= w.start - 0.02;
-              // lands with a tiny settle, like a cut with weight
-              const k = Math.min(1, Math.max(0, (t - w.start) * fps) / 3);
-              return (
-                <span
-                  key={w.global}
-                  style={{
-                    fontFamily: f.fraunces, fontWeight: 900, fontSize: size, lineHeight: 0.84, color: '#FFFFFF', whiteSpace: 'nowrap', letterSpacing: '-0.01em',
-                    textShadow: '0 3px 18px rgba(0,0,0,.35)', visibility: on ? 'visible' : 'hidden', transform: `scale(${1.04 - 0.04 * k})`, transformOrigin: 'bottom center',
-                  }}
-                >
-                  {text}
-                </span>
-              );
-            })}
-          </div>
-        );
-        y += g.height;
-        return row;
-      })}
-    </>
+    <svg
+      width={r.w}
+      height={r.h}
+      style={{ position: 'absolute', left: r.x, top: r.y, overflow: 'visible', filter: `drop-shadow(0 ${r.h * 0.004}px ${r.h * 0.012}px rgba(0,0,0,.28))` }}
+    >
+      {placed.map((q) =>
+        t >= q.w.start - 0.02 ? (
+          <text key={q.w.global} x={q.x} y={q.base} fontFamily={family} fontSize={q.size} fill="#FFFFFF">
+            {q.text}
+          </text>
+        ) : null,
+      )}
+    </svg>
   );
 };
 
@@ -278,7 +280,7 @@ export const stackTemplates: Template[] = [
   {
     id: '10-growing-ladder',
     name: 'Growing ladder',
-    description: 'Heavy soft serif stacked tight; every word is bigger than the one before and the phrase lands on one giant word that fills the picture.',
+    description: 'Heavy flared serif rows grow through the phrase and land on one giant word at the bottom of the picture; short words share a row.',
     timing: 'word by word; size climbs through the phrase',
     frame: 'letterbox',
     component: Ladder,
