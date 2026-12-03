@@ -1,5 +1,5 @@
-// LyricEdit web UI: upload a video and a song, pick the range and a template, get the edit.
-// Started by `lyricedit ui`. Listens on 127.0.0.1 only.
+// Versecraft web UI: upload a video and a song, pick the range and a template, get the edit.
+// Started by `versecraft ui`. Listens on 127.0.0.1 only.
 import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -7,7 +7,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { CACHE, ROOT, align, makeEdit, probe } from './core.mjs';
 
-const PORT = +(process.env.LYRICEDIT_PORT || 4747);
+const PORT = +(process.env.VERSECRAFT_PORT || 4747);
 const UP = path.join(CACHE, 'uploads');
 const OUT = path.join(CACHE, 'out');
 fs.mkdirSync(UP, { recursive: true });
@@ -188,8 +188,8 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, '127.0.0.1', () => {
   const url = `http://127.0.0.1:${PORT}`;
-  console.log(`LyricEdit is running at ${url}  (Ctrl+C to stop)`);
-  if (!process.env.LYRICEDIT_NO_OPEN) {
+  console.log(`Versecraft is running at ${url}  (Ctrl+C to stop)`);
+  if (!process.env.VERSECRAFT_NO_OPEN) {
     const cmd = process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]] : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
     try {
       spawn(cmd[0], cmd[1], { stdio: 'ignore', detached: true }).on('error', () => undefined).unref();

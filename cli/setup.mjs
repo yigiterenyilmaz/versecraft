@@ -18,11 +18,11 @@ const run = (cmd, args) => {
 const win = process.platform === 'win32';
 
 say('ffmpeg');
-if (process.env.LYRICEDIT_FFMPEG || ok('ffmpeg', ['-version'])) console.log('  found');
+if (process.env.VERSECRAFT_FFMPEG || ok('ffmpeg', ['-version'])) console.log('  found');
 else {
   console.log('  ffmpeg is not on PATH. Install it:');
   console.log('    Windows: winget install Gyan.FFmpeg    macOS: brew install ffmpeg    Linux: sudo apt install ffmpeg');
-  console.log('  or put {"ffmpeg": "C:/path/to/ffmpeg.exe"} in lyricedit.config.json');
+  console.log('  or put {"ffmpeg": "C:/path/to/ffmpeg.exe"} in versecraft.config.json');
 }
 
 say('Python 3.10–3.12');
@@ -52,5 +52,5 @@ run(vpy, ['-m', 'pip', 'install', '-r', path.join(ROOT, 'python', 'requirements.
 say('template list');
 run(process.execPath, [path.join(ROOT, 'cli', 'catalog.mjs')]);
 
-console.log('\n✓ ready. Start the app with:  npm run ui\n  or from the terminal:       npx lyricedit render --help');
+console.log('\n✓ ready. Start the app with:  npm run ui\n  or from the terminal:       npx versecraft render --help');
 console.log('  The first alignment downloads the Whisper and Demucs models (about 2 GB).');

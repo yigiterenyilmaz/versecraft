@@ -1,6 +1,6 @@
 node_modules/
 .venv/
-lyricedit.config.json
+versecraft.config.json
 out/
 *.mp4
 *.wav

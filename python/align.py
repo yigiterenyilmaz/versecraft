@@ -1,4 +1,4 @@
-"""LyricEdit aligner: song + time range -> word-level lyric timings with emphasis scores.
+"""Versecraft aligner: song + time range -> word-level lyric timings with emphasis scores.
 
 Usage:
   python align.py --song SONG --start 45 --end 75 --out words.json
@@ -34,7 +34,7 @@ SR_SEP = 44100
 SR_ASR = 16000
 PAD_PRE = 1.0
 PAD_POST = 0.6
-UA = "LyricEdit/0.1 (open-source lyric video tool)"
+UA = "Versecraft/0.1 (open-source lyric video tool)"
 
 STOP = set("""
 a an the and or but so to of in on at by for from with as is are was were be been am i me my you your
@@ -51,10 +51,10 @@ def log(*a):
 
 # ---------------------------------------------------------------- audio io
 def ffmpeg_bin(arg):
-    for cand in (arg, os.environ.get("LYRICEDIT_FFMPEG"), shutil.which("ffmpeg")):
+    for cand in (arg, os.environ.get("VERSECRAFT_FFMPEG"), shutil.which("ffmpeg")):
         if cand and os.path.exists(cand):
             return cand
-    sys.exit("ffmpeg not found: pass --ffmpeg or set LYRICEDIT_FFMPEG")
+    sys.exit("ffmpeg not found: pass --ffmpeg or set VERSECRAFT_FFMPEG")
 
 
 def load_audio(ff, path, sr, ch, start=None, dur=None):

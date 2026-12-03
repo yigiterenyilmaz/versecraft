@@ -5,7 +5,7 @@ import path from 'node:path';
 import { ROOT } from './core.mjs';
 
 const entry = path.join(ROOT, 'remotion', 'src', 'templates', 'index.ts');
-const out = path.join(ROOT, 'node_modules', '.cache', 'lyricedit-catalog.mjs');
+const out = path.join(ROOT, 'node_modules', '.cache', 'versecraft-catalog.mjs');
 await build({
   stdin: { contents: `import { templates } from ${JSON.stringify(entry.replace(/\\/g, '/'))}; export default templates.map(({ component, ...t }) => t);`, resolveDir: ROOT, loader: 'ts' },
   bundle: true,

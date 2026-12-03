@@ -1,15 +1,15 @@
-# LyricEdit
+# Versecraft
 
 **Turn any video and any song into an aesthetic lyric edit, the kind you see on Instagram Reels and TikTok.**
 
 You give it a video, a song, the seconds of the song you want and a template. It finds the lyrics and times every word to the voice. It decides which words the singer stresses and renders a finished mp4.
 
-<p align="center"><img src="docs/hero.jpg" alt="six LyricEdit templates" width="100%"></p>
+<p align="center"><img src="docs/hero.jpg" alt="six Versecraft templates" width="100%"></p>
 
 - **35 templates**, each rebuilt from a real lyric-edit style: fonts, layout, animation and the logic of which words get the emphasis.
 - **Word-perfect timing.** It uses forced alignment against the real lyrics, not plain speech-to-text, so studio vocals don't lose words.
 - **Stress detection.** Long, loud, on-beat and line-ending words are scored. The templates use that score for giant words, colour flips, script fonts and strobes.
-- **Web app and CLI.** Drag and drop in the browser, or script it from the terminal. There is also a [Claude skill](skill/lyricedit/SKILL.md).
+- **Web app and CLI.** Drag and drop in the browser, or script it from the terminal. There is also a [Claude skill](skill/versecraft/SKILL.md).
 - **Runs locally and is free.** No account, no watermark, no upload to anyone's server.
 
 [Türkçe açıklama aşağıda ↓](#türkçe)
@@ -47,8 +47,8 @@ You need:
 | an NVIDIA GPU (optional) | aligning takes seconds instead of minutes |
 
 ```bash
-git clone https://github.com/yigiterenyilmaz/lyricedit
-cd lyricedit
+git clone https://github.com/yigiterenyilmaz/versecraft
+cd versecraft
 npm install
 npm run setup      # Python venv + Whisper/Demucs packages (CUDA build if a GPU is found)
 ```
@@ -74,12 +74,12 @@ It opens `http://127.0.0.1:4747`.
 ### In the terminal
 
 ```bash
-npx lyricedit render --video clip.mp4 --song "Artist - Title.mp3" --start 61 --end 78 --template 07
+npx versecraft render --video clip.mp4 --song "Artist - Title.mp3" --start 61 --end 78 --template 07
 ```
 
 | option | |
 |---|---|
-| `--template 07` | number or full id (`07-typewriter-serif`); `npx lyricedit templates` lists them |
+| `--template 07` | number or full id (`07-typewriter-serif`); `npx versecraft templates` lists them |
 | `--out edit.mp4` | output file |
 | `--artist`, `--title` | help the lyrics search |
 | `--lyrics lyrics.txt` | your own lyrics (a file or the text itself) |
@@ -201,7 +201,7 @@ Pull requests with new styles are welcome. Please describe what the original sty
 
 **Herhangi bir videoyu ve şarkıyı, Instagram'da gördüğünüz türden estetik bir şarkı sözü editine çevirir.**
 
-Videoyu, şarkıyı, şarkının istediğiniz saniye aralığını ve bir şablon verirsiniz. LyricEdit:
+Videoyu, şarkıyı, şarkının istediğiniz saniye aralığını ve bir şablon verirsiniz. Versecraft:
 
 - sözleri bulur,
 - her kelimeyi sese tam oturtur,
@@ -227,7 +227,7 @@ npm run ui        # tarayıcıda açılır
 **Terminalden:**
 
 ```bash
-npx lyricedit render --video klip.mp4 --song "Sanatçı - Şarkı.mp3" --start 61 --end 78 --template 07
+npx versecraft render --video klip.mp4 --song "Sanatçı - Şarkı.mp3" --start 61 --end 78 --template 07
 ```
 
 **Sözler ve zamanlama:**

@@ -1,15 +1,15 @@
 {
-  "name": "lyricedit",
+  "name": "versecraft",
   "version": "0.1.0",
   "description": "Turn any video + song into an aesthetic lyric edit. 35 kinetic typography templates, automatic word timing.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "lyricedit": "cli/lyricedit.mjs"
+    "versecraft": "cli/versecraft.mjs"
   },
   "scripts": {
     "setup": "node cli/setup.mjs",
-    "ui": "node cli/lyricedit.mjs ui",
+    "ui": "node cli/versecraft.mjs ui",
     "studio": "remotion studio remotion/src/index.ts",
     "catalog": "node cli/catalog.mjs",
     "previews": "node cli/previews.mjs",
@@ -56,7 +56,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yigiterenyilmaz/lyricedit.git"
+    "url": "https://github.com/yigiterenyilmaz/versecraft.git"
   },
-  "homepage": "https://github.com/yigiterenyilmaz/lyricedit#readme"
+  "homepage": "https://github.com/yigiterenyilmaz/versecraft#readme"
 }

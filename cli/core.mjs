@@ -1,4 +1,4 @@
-// LyricEdit core: probe media, run the aligner, render a template. Used by the CLI and the web UI.
+// Versecraft core: probe media, run the aligner, render a template. Used by the CLI and the web UI.
 import { spawn, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -8,12 +8,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const CACHE = process.env.LYRICEDIT_CACHE || path.join(os.homedir(), '.cache', 'lyricedit');
+export const CACHE = process.env.VERSECRAFT_CACHE || path.join(os.homedir(), '.cache', 'versecraft');
 fs.mkdirSync(CACHE, { recursive: true });
 
 const config = (() => {
   try {
-    return JSON.parse(fs.readFileSync(path.join(ROOT, 'lyricedit.config.json'), 'utf8'));
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'versecraft.config.json'), 'utf8'));
   } catch {
     return {};
   }
@@ -25,11 +25,11 @@ const which = (name) => {
 };
 
 export const tools = () => {
-  const ffmpeg = process.env.LYRICEDIT_FFMPEG || config.ffmpeg || which('ffmpeg');
+  const ffmpeg = process.env.VERSECRAFT_FFMPEG || config.ffmpeg || which('ffmpeg');
   const localPy = [path.join(ROOT, '.venv', 'Scripts', 'python.exe'), path.join(ROOT, '.venv', 'bin', 'python')].find((p) => fs.existsSync(p));
-  const python = process.env.LYRICEDIT_PYTHON || config.python || localPy || which('python3') || which('python');
-  if (!ffmpeg) throw new Error('ffmpeg was not found. Install it (https://ffmpeg.org) or set LYRICEDIT_FFMPEG.');
-  if (!python) throw new Error('Python was not found. Run the setup in the README or set LYRICEDIT_PYTHON.');
+  const python = process.env.VERSECRAFT_PYTHON || config.python || localPy || which('python3') || which('python');
+  if (!ffmpeg) throw new Error('ffmpeg was not found. Install it (https://ffmpeg.org) or set VERSECRAFT_FFMPEG.');
+  if (!python) throw new Error('Python was not found. Run the setup in the README or set VERSECRAFT_PYTHON.');
   return { ffmpeg, python };
 };
 
@@ -243,7 +243,7 @@ export const makeEdit = async (o) => {
       };
       const id = 't' + o.template;
       const composition = await selectComposition({ serveUrl, id, inputProps }).catch(() => {
-        throw new Error(`unknown template "${o.template}". Run "lyricedit templates" to list them.`);
+        throw new Error(`unknown template "${o.template}". Run "versecraft templates" to list them.`);
       });
       log(`4/4 rendering ${o.template} (${width}x${height}, ${(end - start).toFixed(1)}s)`);
       const out = path.resolve(o.out);

@@ -1,11 +1,11 @@
 ---
-name: lyricedit
-description: Make an aesthetic lyric edit (Instagram/TikTok style lyrics over a video) from a video, a song, a time range and one of 35 templates, using the LyricEdit repo. Use when the user asks for a lyric edit, a lyrics video, kinetic lyrics or song text over a clip.
+name: versecraft
+description: Make an aesthetic lyric edit (Instagram/TikTok style lyrics over a video) from a video, a song, a time range and one of 35 templates, using the Versecraft repo. Use when the user asks for a lyric edit, a lyrics video, kinetic lyrics or song text over a clip.
 ---
 
-# LyricEdit
+# Versecraft
 
-LyricEdit turns **video + song + seconds range + template** into a finished mp4. It finds the lyrics, times every word to the vocals and decides which words to stress.
+Versecraft turns **video + song + seconds range + template** into a finished mp4. It finds the lyrics, times every word to the vocals and decides which words to stress.
 
 ## Before you start
 
@@ -14,10 +14,10 @@ LyricEdit turns **video + song + seconds range + template** into a finished mp4.
 
 ## Steps
 
-1. Get from the user: the video file, the song file, the part of the song (start and end in seconds) and a template. If they have not chosen a template, run `node cli/lyricedit.mjs templates` and suggest two or three that fit the mood (see the table below).
+1. Get from the user: the video file, the song file, the part of the song (start and end in seconds) and a template. If they have not chosen a template, run `node cli/versecraft.mjs templates` and suggest two or three that fit the mood (see the table below).
 2. Render:
    ```
-   node cli/lyricedit.mjs render --video VIDEO --song SONG --start 45 --end 62 --template 07 --out edit.mp4 --save-words words.json
+   node cli/versecraft.mjs render --video VIDEO --song SONG --start 45 --end 62 --template 07 --out edit.mp4 --save-words words.json
    ```
    - The template can be given by its number (`07`) or full id (`07-typewriter-serif`).
    - Add `--artist` and `--title` when the song file name does not contain them; the lyrics are looked up on LRCLIB.

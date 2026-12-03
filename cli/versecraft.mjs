@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// lyricedit — turn a video + a song into a lyric edit.
+// versecraft — turn a video + a song into a lyric edit.
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, makeEdit } from './core.mjs';
 
-const HELP = `lyricedit — aesthetic lyric edits from any video + song
+const HELP = `versecraft — aesthetic lyric edits from any video + song
 
 usage:
-  lyricedit render --video clip.mp4 --song song.mp3 --start 45 --end 72 --template 07-typewriter-serif [options]
-  lyricedit templates            list the templates
-  lyricedit ui                   open the web interface
+  versecraft render --video clip.mp4 --song song.mp3 --start 45 --end 72 --template 07-typewriter-serif [options]
+  versecraft templates            list the templates
+  versecraft ui                   open the web interface
 
 render options:
   --out FILE           output mp4 (default: <video name>-<template>.mp4)
