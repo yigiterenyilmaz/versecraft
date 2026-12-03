@@ -1,6 +1,6 @@
 ---
 name: versecraft
-description: Make an aesthetic lyric edit (Instagram/TikTok style lyrics over a video) from a video, a song, a time range and one of 35 templates, using the Versecraft repo. Use when the user asks for a lyric edit, a lyrics video, kinetic lyrics or song text over a clip.
+description: Make an aesthetic lyric edit (Instagram/TikTok style lyrics over a video) from a video, a song, a time range and one of 57 templates, using the Versecraft repo. Use when the user asks for a lyric edit, a lyrics video, kinetic lyrics or song text over a clip.
 ---
 
 # Versecraft
@@ -35,9 +35,9 @@ The web interface (`npm run ui`) does the same thing with uploads, a waveform ra
 
 | mood | templates |
 |---|---|
-| calm, cinematic, subtitle-like | 11, 12, 13, 15, 18, 19, 29, 31, 32, 34 |
-| romantic, soft serif | 03, 07, 17, 20, 22, 23 |
-| energetic, loud chorus | 01, 08, 10, 28, 35, 36, 37 |
-| playful | 02, 04, 05, 06, 09, 16, 21, 26 |
-| retro | 14 (old TV), 24 (VHS), 33 (terminal) |
-| no video, typography only | 30 (book page) |
+| calm, cinematic, subtitle-like | 11, 12, 13, 15, 18, 19, 29, 31, 32, 34, 38, 39, 40, 42, 54, 55, 57 |
+| romantic, soft serif | 03, 07, 17, 20, 22, 23, 41, 44, 51, 56, 59 |
+| energetic, loud chorus | 01, 08, 10, 28, 35, 36, 37, 46, 47, 50, 52 |
+| playful | 02, 04, 05, 06, 09, 16, 21, 26, 43, 49, 53, 58 |
+| retro | 14 (old TV), 24 (VHS), 33 (terminal), 45 (warm film), 48 (gold Didone) |
+| paper page | 30 (book page) |

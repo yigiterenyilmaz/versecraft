@@ -1,7 +1,7 @@
 {
   "name": "versecraft",
   "version": "0.1.0",
-  "description": "Turn any video + song into an aesthetic lyric edit. 35 kinetic typography templates, automatic word timing.",
+  "description": "Turn any video + song into an aesthetic lyric edit. 57 kinetic typography templates, automatic word timing.",
   "license": "MIT",
   "type": "module",
   "bin": {

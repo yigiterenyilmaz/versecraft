@@ -6,7 +6,7 @@ You give it a video, a song, the seconds of the song you want and a template. It
 
 <p align="center"><img src="docs/hero.jpg" alt="six Versecraft templates" width="100%"></p>
 
-- **35 templates**, each rebuilt from a real lyric-edit style: fonts, layout, animation and the logic of which words get the emphasis.
+- **57 templates**, each rebuilt from a real lyric-edit style: fonts, layout, animation and the logic of which words get the emphasis.
 - **Word-perfect timing.** It uses forced alignment against the real lyrics, not plain speech-to-text, so studio vocals don't lose words.
 - **Stress detection.** Long, loud, on-beat and line-ending words are scored. The templates use that score for giant words, colour flips, script fonts and strobes.
 - **Web app and CLI.** Drag and drop in the browser, or script it from the terminal. There is also a [Claude skill](skill/versecraft/SKILL.md).
@@ -228,4 +228,4 @@ Pull requests with new styles are welcome. Please describe what the original sty
 - The code is [MIT](LICENSE).
 - Rendering uses [Remotion](https://remotion.dev). It is free for individuals and companies of up to 3 people; larger companies need a [Remotion licence](https://remotion.dev/license).
 - Fonts are from Google Fonts (SIL Open Font License).
-- This repo contains no song, lyrics or footage. The styles are inspired by lyric edits shared on Instagram. Songs and lyrics belong to their owners, so make sure you may use the music you post.
+- This repo contains no songs or footage. The styles are inspired by lyric edits shared on Instagram; the web page's moving banner quotes a few words from well-known songs. Songs and lyrics belong to their owners, so make sure you may use the music you post.
