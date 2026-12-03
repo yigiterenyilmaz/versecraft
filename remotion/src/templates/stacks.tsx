@@ -1,9 +1,10 @@
 import React from 'react';
-import { useCurrentFrame } from 'remotion';
+import { measureText } from '@remotion/layout-utils';
+import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { type FontKey, useFonts } from '../engine/fonts';
-import { currentPhrase, phrases, prog, upper, useTime } from '../engine/lyrics';
-import { InRegion, Stage, useUnit } from '../engine/Stage';
-import type { EditProps } from '../engine/types';
+import { currentPhrase, phrases, prog, upper, useTime, type Phrase } from '../engine/lyrics';
+import { InRegion, Stage, useRegion, useUnit, type Region } from '../engine/Stage';
+import type { EditProps, WordRef } from '../engine/types';
 import type { Template } from './types';
 
 const shownWords = <T extends { start: number }>(ws: T[], t: number) => ws.filter((w) => t >= w.start - 0.02);
@@ -148,33 +149,104 @@ const Speech: React.FC<EditProps> = (props) => {
   );
 };
 
-/** 10 — each new word is bigger than the last, the line ends on a huge word */
+/** 10 — growing ladder: every word is bigger than the one before and the phrase lands on one giant word.
+ *  Small neighbours share a row ("If I", "Tell My"), rows sit tight, the last word fills the picture's width. */
+type Rung = { words: { w: WordRef; text: string; size: number }[]; height: number };
+const LADDER_FONT = { fontWeight: '900' as const };
+const titleCase = (s: string, lang?: string) => (s ? upper(s.slice(0, 1), lang) + s.slice(1) : s);
+
+const ladderLayout = (p: Phrase, family: string, r: Region, lang?: string) => {
+  const n = p.words.length;
+  const meas = (text: string, size: number) => measureText({ text, fontFamily: family, fontSize: size, ...LADDER_FONT }).width;
+  const base = r.h * 0.13;
+  const maxW = r.w * 0.9;
+  // sizes climb through the phrase; a stressed word on the way up takes an extra step
+  const sizes: number[] = [];
+  p.words.forEach((w, i) => {
+    if (i === n - 1) return;
+    const k = n > 1 ? i / (n - 1) : 0;
+    const s = base * (1 + 1.3 * Math.pow(k, 1.4)) * (w.emph >= 1 ? 1.15 : 1);
+    sizes.push(Math.max(s, sizes[i - 1] ?? 0));
+  });
+  const last = p.words[n - 1];
+  const lastText = titleCase(last.text, lang);
+  // the giant: as wide as the picture allows, never shorter than half the picture
+  const giant = Math.max((sizes[n - 2] ?? base) * 1.6, Math.min((100 * r.w * 0.8) / Math.max(1, meas(lastText, 100)), r.h * 0.5));
+  sizes.push(giant);
+  // rows: a small word shares the row before it when they are about the same size and short together
+  const rungs: Rung[] = [];
+  p.words.forEach((w, i) => {
+    const text = titleCase(w.text, lang);
+    const cur = rungs[rungs.length - 1];
+    const chars = cur ? cur.words.reduce((a, x) => a + x.text.length, 0) : 0;
+    const prev = cur?.words[cur.words.length - 1];
+    // short words (I, my, I'm) ride on the row before, like "If I", "Tell My", "Mother I'm"
+    if (cur && i < n - 1 && prev && text.length <= 3 && sizes[i] / prev.size < 1.45 && chars + text.length <= 10) cur.words.push({ w, text, size: sizes[i] });
+    else rungs.push({ words: [{ w, text, size: sizes[i] }], height: 0 });
+  });
+  // keep every row inside the picture
+  rungs.forEach((g) => {
+    const width = g.words.reduce((a, x) => a + meas(x.text, x.size), 0) + (g.words.length - 1) * g.words[0].size * 0.22;
+    const fit = width > maxW ? maxW / width : 1;
+    g.words.forEach((x) => (x.size *= fit));
+    g.height = Math.max(...g.words.map((x) => x.size)) * 0.84;
+  });
+  // and the whole ladder inside its height
+  const total = rungs.reduce((a, g) => a + g.height, 0);
+  const fitH = Math.min(1, (r.h * 0.94) / total);
+  if (fitH < 1) rungs.forEach((g) => ((g.height *= fitH), g.words.forEach((x) => (x.size *= fitH))));
+  return { rungs, height: total * fitH };
+};
+
 const Ladder: React.FC<EditProps> = (props) => {
   const { ready, f } = useFonts(['fraunces']);
   const t = useTime();
-  const u = useUnit();
   const ly = props.lyrics;
-  const ps = React.useMemo(() => phrases(ly, { maxWords: 5, maxChars: 24, balance: true }), [ly]);
+  const ps = React.useMemo(() => phrases(ly, { maxWords: 5, maxChars: 26, gap: 0.45 }), [ly]);
   const p = ready ? currentPhrase(ps, t) : null;
-  if (!p) return <Stage props={props} frame="letterbox" />;
-  const vis = shownWords(p.words, t);
+  return <Stage props={props} frame="letterbox">{p ? <LadderBody p={p} family={f.fraunces} lang={ly.lang} t={t} /> : null}</Stage>;
+};
+
+// rendered inside the Stage, so the region is the picture (letterbox, or whatever frame the user picked)
+const LadderBody: React.FC<{ p: Phrase; family: string; lang?: string; t: number }> = ({ p, family, lang, t }) => {
+  const r = useRegion();
+  const fps = useVideoConfig().fps;
+  // the layout is worked out for the whole phrase, so words appear in place and nothing jumps
+  const lay = React.useMemo(() => ladderLayout(p, family, r, lang), [p, family, r, lang]);
+  const f = { fraunces: family };
+  const align = p.i % 2 === 0 ? 'center' : 'flex-end';
+  const top = r.y + Math.max(r.h * 0.03, (r.h - lay.height) * 0.72);
+  let y = top;
   return (
-    <Stage props={props} frame="letterbox">
-      <InRegion x={0.6} y={0.5} w={0.7} anchor="center">
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', lineHeight: 0.86 }}>
-          {vis.map((w, k) => {
-            const grow = Math.pow(1.45, k);
-            const last = k === p.words.length - 1;
-            const fs = Math.min(190, 44 * grow * (last && w.emph >= 1 ? 1.35 : 1)) * u * (w.text.length > 7 ? 0.8 : 1);
-            return (
-              <span key={w.global} style={{ fontFamily: f.fraunces, fontWeight: 900, fontSize: fs, color: '#FFFFFF', textShadow: '0 2px 12px rgba(0,0,0,.35)', whiteSpace: 'nowrap' }}>
-                {w.text}
-              </span>
-            );
-          })}
-        </div>
-      </InRegion>
-    </Stage>
+    <>
+      {lay.rungs.map((g, gi) => {
+        const row = (
+          <div
+            key={gi}
+            style={{ position: 'absolute', left: r.x + r.w * 0.05, width: r.w * 0.9, top: y, height: g.height, display: 'flex', justifyContent: align, alignItems: 'flex-end', gap: g.words[0].size * 0.22 }}
+          >
+            {g.words.map(({ w, text, size }) => {
+              const on = t >= w.start - 0.02;
+              // lands with a tiny settle, like a cut with weight
+              const k = Math.min(1, Math.max(0, (t - w.start) * fps) / 3);
+              return (
+                <span
+                  key={w.global}
+                  style={{
+                    fontFamily: f.fraunces, fontWeight: 900, fontSize: size, lineHeight: 0.84, color: '#FFFFFF', whiteSpace: 'nowrap', letterSpacing: '-0.01em',
+                    textShadow: '0 3px 18px rgba(0,0,0,.35)', visibility: on ? 'visible' : 'hidden', transform: `scale(${1.04 - 0.04 * k})`, transformOrigin: 'bottom center',
+                  }}
+                >
+                  {text}
+                </span>
+              );
+            })}
+          </div>
+        );
+        y += g.height;
+        return row;
+      })}
+    </>
   );
 };
 
@@ -206,7 +278,7 @@ export const stackTemplates: Template[] = [
   {
     id: '10-growing-ladder',
     name: 'Growing ladder',
-    description: 'Heavy soft serif stacked tight; every word is bigger than the one before, ending on a huge word.',
+    description: 'Heavy soft serif stacked tight; every word is bigger than the one before and the phrase lands on one giant word that fills the picture.',
     timing: 'word by word; size climbs through the phrase',
     frame: 'letterbox',
     component: Ladder,

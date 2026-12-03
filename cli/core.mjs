@@ -212,8 +212,10 @@ export const makeEdit = async (o) => {
   try {
     log(`1/4 lyrics and word timing for ${start.toFixed(1)}–${end.toFixed(1)}s`);
     progress(0.02);
-    const al = await align({ song: o.song, start, end, lyrics: o.lyrics, artist: o.artist, title: o.title, lang: o.lang, force: o.realign, onLog: log });
-    if (o.words) al.data = typeof o.words === 'string' ? JSON.parse(fs.readFileSync(o.words, 'utf8')) : o.words;
+    // timings given (edited words.json, or the ones the web UI already found): no need to align again
+    const al = o.words
+      ? { data: typeof o.words === 'string' ? JSON.parse(fs.readFileSync(o.words, 'utf8')) : o.words, file: typeof o.words === 'string' ? o.words : null, cached: true }
+      : await align({ song: o.song, start, end, lyrics: o.lyrics, artist: o.artist, title: o.title, lang: o.lang, force: o.realign, onLog: log });
     (al.data.warnings || []).forEach((w) => log('warning: ' + w));
     log(`   ${al.data.lines.reduce((s, l) => s + l.words.length, 0)} words, source: ${al.data.lyricsSource}${al.cached ? ' (cached)' : ''}`);
     progress(0.35);

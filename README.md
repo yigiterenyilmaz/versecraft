@@ -107,7 +107,7 @@ npx versecraft render --video clip.mp4 --song "Artist - Title.mp3" --start 61 --
 <td align="center" valign="top" width="20%"><img src="docs/previews/07-typewriter-serif.jpg" width="150"><br><b>07</b> · Typewriter serif<br><sub>Cream soft serif typed letter by letter in the middle of a letterboxed picture.</sub></td>
 <td align="center" valign="top" width="20%"><img src="docs/previews/08-speech-kinetic.jpg" width="150"><br><b>08</b> · Speech kinetic<br><sub>Tight bold grotesk in short groups that replace each other; strong words blow up with a glassy gradient and colour fringes.</sub></td>
 <td align="center" valign="top" width="20%"><img src="docs/previews/09-hand-caps.jpg" width="150"><br><b>09</b> · Handwritten caps<br><sub>Pale yellow handwritten capitals, whole line at once, moving between thirds of the frame.</sub></td>
-<td align="center" valign="top" width="20%"><img src="docs/previews/10-growing-ladder.jpg" width="150"><br><b>10</b> · Growing ladder<br><sub>Heavy soft serif stacked tight; every word is bigger than the one before, ending on a huge word.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/10-growing-ladder.jpg" width="150"><br><b>10</b> · Growing ladder<br><sub>Heavy soft serif stacked tight; every word is bigger than the one before and the phrase lands on one giant word that fills the picture.</sub></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="20%"><img src="docs/previews/11-tiny-garamond.jpg" width="150"><br><b>11</b> · Tiny Garamond<br><sub>A very small classic serif line in the centre. Quiet and minimal.</sub></td>
