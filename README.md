@@ -12,8 +12,6 @@ You give it a video, a song, the seconds of the song you want and a template. It
 - **Web app and CLI.** Drag and drop in the browser, or script it from the terminal. There is also a [Claude skill](skill/versecraft/SKILL.md).
 - **Runs locally and is free.** No account, no watermark, no upload to anyone's server.
 
-[Türkçe açıklama aşağıda ↓](#türkçe)
-
 ## How it works
 
 ```
@@ -194,47 +192,3 @@ Pull requests with new styles are welcome. Please describe what the original sty
 - Rendering uses [Remotion](https://remotion.dev). It is free for individuals and companies of up to 3 people; larger companies need a [Remotion licence](https://remotion.dev/license).
 - Fonts are from Google Fonts (SIL Open Font License).
 - This repo contains no song, lyrics or footage. The styles are inspired by lyric edits shared on Instagram. Songs and lyrics belong to their owners, so make sure you may use the music you post.
-
----
-
-## Türkçe
-
-**Herhangi bir videoyu ve şarkıyı, Instagram'da gördüğünüz türden estetik bir şarkı sözü editine çevirir.**
-
-Videoyu, şarkıyı, şarkının istediğiniz saniye aralığını ve bir şablon verirsiniz. Versecraft:
-
-- sözleri bulur,
-- her kelimeyi sese tam oturtur,
-- şarkıcının hangi kelimeye vurgu yaptığını hesaplar,
-- hazır bir mp4 verir.
-
-**Neler var**
-
-- **35 şablon.** Her biri gerçek bir lyric edit stilinden kopyalandı: font, kompozisyon, animasyon ve vurgulanan kelimenin seçilme mantığı.
-- **Kelime kelime zamanlama.** Whisper tek başına kullanılmıyor; bilinen sözler sese zorla hizalanıyor (forced alignment). Bu yüzden stüdyo kayıtlarında da kelime kaçmıyor.
-- **Vurgu analizi.** Her kelimeye bir puan veriliyor: ne kadar uzatıldığı, sesin şiddeti, vuruşa denk gelip gelmediği, satır sonu olup olmadığı. Şablonlar bu puanla dev kelime, renk değişimi, el yazısı ya da yanıp sönme gibi efektleri seçiyor.
-- **Hem tarayıcıda hem terminalde.** Ayrıca bir Claude skill'i de var.
-- **Yerel ve ücretsiz.** Hesap yok, filigran yok.
-
-**Kurulum:** Node 18+, Python 3.10–3.12 ve ffmpeg gerekir. NVIDIA ekran kartı varsa hizalama çok hızlanır.
-
-```bash
-npm install
-npm run setup
-npm run ui        # tarayıcıda açılır
-```
-
-**Terminalden:**
-
-```bash
-npx versecraft render --video klip.mp4 --song "Sanatçı - Şarkı.mp3" --start 61 --end 78 --template 07
-```
-
-**Sözler ve zamanlama:**
-
-- Sözler LRCLIB'den çekilir.
-- Bulunamazsa `--lyrics` ile kendi metninizi verebilirsiniz. Türkçe büyük/küçük harf (İ/ı) doğru çalışır.
-- Zamanlamayı ya da vurguları düzeltmek için `--save-words words.json` ile kaydedin, dosyayı düzenleyin, sonra `--words words.json` ile tekrar render alın.
-- Tarayıcı arayüzünde bir kelimeye tıklayarak vurgusunu değiştirebilirsiniz.
-
-Bu depoda şarkı, söz ya da video yoktur. Paylaştığınız müziğin hakları size ait değilse kullanım izinlerine dikkat edin.
