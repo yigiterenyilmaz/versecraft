@@ -40,6 +40,14 @@ import { loadFont as bodoni } from '@remotion/google-fonts/BodoniModa';
 import { loadFont as bungee } from '@remotion/google-fonts/Bungee';
 import { loadFont as kalam } from '@remotion/google-fonts/Kalam';
 import { loadFont as rakkas } from '@remotion/google-fonts/Rakkas';
+import { loadFont as montserrat } from '@remotion/google-fonts/Montserrat';
+import { loadFont as robotoCondensed } from '@remotion/google-fonts/RobotoCondensed';
+import { loadFont as caslonCondensed } from '@remotion/google-fonts/LibreCaslonCondensed';
+import { loadFont as imbue } from '@remotion/google-fonts/Imbue';
+import { loadFont as lobster } from '@remotion/google-fonts/Lobster';
+import { loadFont as plexMono } from '@remotion/google-fonts/IBMPlexMono';
+import { loadFont as italianno } from '@remotion/google-fonts/Italianno';
+import { loadFont as quicksand } from '@remotion/google-fonts/Quicksand';
 
 const subsets = ['latin', 'latin-ext'];
 type Loaded = { fontFamily: string; waitUntilDone: () => Promise<unknown> };
@@ -51,6 +59,7 @@ const REG: Record<string, () => Loaded> = {
   barlowCondensed: () => L(barlowCondensed)('normal', { weights: ['300', '400', '500', '600'], subsets }),
   instrumentSerif: () => L(instrumentSerif)(undefined, { subsets }),
   playfair: () => L(playfair)('normal', { weights: ['400', '500'], subsets }),
+  playfairItalic: () => L(playfair)('italic', { weights: ['400'], subsets }),
   playfairBlackItalic: () => L(playfair)('italic', { weights: ['900'], subsets }),
   pinyon: () => L(pinyon)('normal', { weights: ['400'], subsets }),
   arimo: () => L(arimo)(undefined, { weights: ['400', '700'], subsets }),
@@ -66,7 +75,7 @@ const REG: Record<string, () => Loaded> = {
   ebGaramond: () => L(ebGaramond)(undefined, { weights: ['400', '500'], subsets }),
   bebas: () => L(bebas)('normal', { weights: ['400'], subsets }),
   shadowsTwo: () => L(shadowsTwo)('normal', { weights: ['400'], subsets }),
-  gelasio: () => L(gelasio)('normal', { weights: ['400', '600'], subsets }),
+  gelasio: () => L(gelasio)('normal', { weights: ['400', '600', '700'], subsets }),
   poppins: () => L(poppins)('normal', { weights: ['300', '400'], subsets }),
   cinzel: () => L(cinzel)('normal', { weights: ['400', '500'], subsets }),
   gloock: () => L(gloock)('normal', { weights: ['400'], subsets }),
@@ -88,6 +97,16 @@ const REG: Record<string, () => Loaded> = {
   bungee: () => L(bungee)('normal', { weights: ['400'], subsets }),
   kalam: () => L(kalam)('normal', { weights: ['300', '400'], subsets }),
   rakkas: () => L(rakkas)('normal', { weights: ['400'], subsets }),
+  montserrat: () => L(montserrat)('normal', { weights: ['400', '500', '600', '700', '800'], subsets }),
+  robotoCondensed: () => L(robotoCondensed)('normal', { weights: ['300', '400', '700'], subsets }),
+  caslonCondensed: () => L(caslonCondensed)('normal', { weights: ['500', '600', '700'], subsets }),
+  imbue: () => L(imbue)('normal', { weights: ['400', '500', '600'], subsets }),
+  arimoItalic: () => L(arimo)('italic', { weights: ['700'], subsets }),
+  lobster: () => L(lobster)('normal', { weights: ['400'], subsets }),
+  plexMonoItalic: () => L(plexMono)('italic', { weights: ['600', '700'], subsets }),
+  italianno: () => L(italianno)('normal', { weights: ['400'], subsets }),
+  quicksand: () => L(quicksand)('normal', { weights: ['400', '500'], subsets }),
+  montserratItalic: () => L(montserrat)('italic', { weights: ['400'], subsets }),
 };
 
 export type FontKey = keyof typeof REG;

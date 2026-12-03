@@ -251,5 +251,162 @@
     "description": "Grey heavy capitals in short groups; the stressed word fills the screen in worn red with a small handwritten word on top.",
     "timing": "short groups; the strongest word of each line becomes the giant red word",
     "frame": "full"
+  },
+  {
+    "id": "38-golden-subtitle",
+    "name": "Golden subtitle",
+    "description": "One lyric line as a medium geometric-sans subtitle low in the frame, typed letter by letter with a soft edge; it starts orange, warms to gold and fades out when the line is over.",
+    "timing": "letters follow the voice; a whole line at a time",
+    "frame": "full"
+  },
+  {
+    "id": "39-clean-subtitle",
+    "name": "Clean subtitle",
+    "description": "A small white geometric-sans line in the middle of the frame, a whole lyric line at a time with hard cuts; the caption plays first in italic in the same place, sentence by sentence.",
+    "timing": "one line at a time, gone in the pauses; caption before the first line",
+    "frame": "full",
+    "hook": true
+  },
+  {
+    "id": "40-justified-rows",
+    "name": "Justified rows",
+    "description": "Light condensed white words in up to three short rows, each row spread to the width of the widest one, so short rows open wide gaps; words land in their final place.",
+    "timing": "word by word; phrases of up to three rows replace each other",
+    "frame": "full"
+  },
+  {
+    "id": "41-glow-serif-giant",
+    "name": "Glow serif, giant word",
+    "description": "Pale yellow bold serif with a soft glow, a few words at a time in the middle; a held, strong word takes over the frame in giant capitals with the words around it small above and below.",
+    "timing": "word by word; a held strongest word becomes the giant",
+    "frame": "full"
+  },
+  {
+    "id": "42-rising-top-line",
+    "name": "Rising top line",
+    "description": "A clean white sans line in the upper part of the frame; each word slides up and fades in as it is sung.",
+    "timing": "word by word inside a line; lines replace each other",
+    "frame": "full"
+  },
+  {
+    "id": "43-marker-two-rows",
+    "name": "Marker, two rows",
+    "description": "Thin white felt-tip capitals in two loose rows across the upper half, widely spaced, each word a little off the line and tilted.",
+    "timing": "word by word; phrases of up to six words replace each other",
+    "frame": "full"
+  },
+  {
+    "id": "44-title-then-serif",
+    "name": "Title, then serif",
+    "description": "The first line opens like a film title: bold gold capitals stacked on the left and right with the rest in a swash italic below; after it, small cream serif lines low in the middle.",
+    "timing": "the first line word by word as a title; then one quiet line at a time",
+    "frame": "full"
+  },
+  {
+    "id": "45-sung-caslon",
+    "name": "Sung Caslon",
+    "description": "A warm condensed serif in cream with a thin dark-red halo, set big and left-aligned; the word being sung grows syllable by syllable with a hyphen, short phrases come out bigger.",
+    "timing": "syllable by syllable; phrases replace each other in three places",
+    "frame": "full"
+  },
+  {
+    "id": "46-drive-in-caps",
+    "name": "Drive-in caps",
+    "description": "Big white condensed capitals in one or two lines that wipe in with the voice and keep growing, as if the camera drives into them.",
+    "timing": "letters follow the voice; short phrases replace each other in four places",
+    "frame": "full"
+  },
+  {
+    "id": "47-control-center",
+    "name": "Control Center",
+    "description": "A phone's control panel on the left shows your song (cover, title, artist), opens into the now-playing card, then whips away; big white condensed words land one at a time beside it and in the middle after.",
+    "timing": "one word at a time (quick words ride together); the panel leaves a little before the middle of the clip",
+    "frame": "full"
+  },
+  {
+    "id": "48-gold-didone",
+    "name": "Gold Didone",
+    "description": "Tall ultra-condensed gold serif words in the middle of a letterboxed picture, with an optional white caption in the black bar above.",
+    "timing": "word by word inside short phrases",
+    "frame": "four3",
+    "hook": true
+  },
+  {
+    "id": "49-difference-italic",
+    "name": "Difference italic",
+    "description": "A small bold italic sans line in the middle that takes the opposite colour of the picture behind it (orange on sky, navy on snow).",
+    "timing": "word by word inside short phrases",
+    "frame": "full"
+  },
+  {
+    "id": "50-worn-wide-red",
+    "name": "Worn wide, red word",
+    "description": "Heavy wide off-white capitals with a worn print texture stacked in short rows; the stressed word comes in red, much bigger, underneath; some blocks are turned.",
+    "timing": "word by word; the strongest word of a phrase goes red and big",
+    "frame": "full"
+  },
+  {
+    "id": "51-spaced-didone",
+    "name": "Spaced Didone",
+    "description": "A white Didone with very wide letter spacing in one row across a letterboxed picture; stressed words in capitals; each new word fades in and the earlier ones dim.",
+    "timing": "word by word; only the newest word is bright",
+    "frame": "letterbox"
+  },
+  {
+    "id": "52-rough-word-bw",
+    "name": "Rough word, B&W",
+    "description": "One condensed heavy word at a time in off-white with rough edges, in the middle of a black-and-white picture.",
+    "timing": "one word at a time, hard cuts",
+    "frame": "full",
+    "restyles": true
+  },
+  {
+    "id": "53-ink-script",
+    "name": "Ink script",
+    "description": "Bold black script printed into the surface of the picture: quick lines build up in a row from the left, slow ones go one big word at a time in the middle.",
+    "timing": "quick phrases word by word in a row; slow phrases one word at a time",
+    "frame": "full"
+  },
+  {
+    "id": "54-two-line-caps",
+    "name": "Two-line caps",
+    "description": "Small classic Roman capitals in two tight lines in the middle of the frame, letters fading in with the voice.",
+    "timing": "letters follow the voice; phrases fade out at their end",
+    "frame": "full"
+  },
+  {
+    "id": "55-mono-karaoke",
+    "name": "Mono karaoke",
+    "description": "A bold italic monospace subtitle low in the frame that builds word by word; the word being sung stays faint until the next one comes.",
+    "timing": "word by word; the current word is faint",
+    "frame": "full"
+  },
+  {
+    "id": "56-thin-script",
+    "name": "Thin script",
+    "description": "A thin white calligraphic script line in the middle of the frame, a whole line at a time, fading softly in and out.",
+    "timing": "one line at a time",
+    "frame": "full"
+  },
+  {
+    "id": "57-quiet-pairs",
+    "name": "Quiet pairs",
+    "description": "Soft grey geometric sans in the middle, two words a row with the second row spread to the first; the word being sung grows syllable by syllable with a hyphen.",
+    "timing": "syllable by syllable; up to three rows at a time",
+    "frame": "full"
+  },
+  {
+    "id": "58-thin-rounded-word",
+    "name": "Thin rounded word",
+    "description": "One word at a time in thin white rounded capitals in the middle of the frame.",
+    "timing": "one word at a time, hard cuts",
+    "frame": "full"
+  },
+  {
+    "id": "59-didone-word",
+    "name": "Didone word",
+    "description": "One big white Didone capital word at a time in the middle of the frame.",
+    "timing": "one word at a time, hard cuts",
+    "frame": "full"
   }
 ]

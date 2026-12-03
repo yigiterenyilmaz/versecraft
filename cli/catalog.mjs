@@ -15,7 +15,7 @@ await build({
   jsx: 'automatic',
   logLevel: 'error',
   // fonts and remotion are not needed for the metadata
-  plugins: [{ name: 'stub', setup: (b) => { b.onResolve({ filter: /^(@remotion\/|remotion$)/ }, (a) => ({ path: a.path, namespace: 'stub' })); b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'const x = new Proxy(function(){ return x; }, { get: () => x }); export default x; export const loadFont = x, random = x, useCurrentFrame = x, useVideoConfig = x, AbsoluteFill = x, Audio = x, Loop = x, OffthreadVideo = x, interpolate = x, staticFile = x, continueRender = x, delayRender = x, measureText = x, Composition = x;', loader: 'js' })); } }],
+  plugins: [{ name: 'stub', setup: (b) => { b.onResolve({ filter: /^(@remotion\/|remotion$)/ }, (a) => ({ path: a.path, namespace: 'stub' })); b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'const x = new Proxy(function(){ return x; }, { get: () => x }); export default x; export const loadFont = x, random = x, useCurrentFrame = x, useVideoConfig = x, AbsoluteFill = x, Audio = x, Loop = x, OffthreadVideo = x, interpolate = x, staticFile = x, continueRender = x, delayRender = x, measureText = x, Composition = x, Img = x, Sequence = x, spring = x;', loader: 'js' })); } }],
 });
 const list = (await import('file://' + out.replace(/\\/g, '/'))).default;
 fs.writeFileSync(path.join(ROOT, 'templates.json'), JSON.stringify(list, null, 2));

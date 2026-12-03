@@ -39,6 +39,9 @@ export type EditOptions = {
   luma?: number;
   /** turn the whole edit 90° for videos meant to be watched sideways */
   sideways?: boolean;
+  /** what is playing: for templates that show a now-playing card (title and artist from the lyrics search or the
+   *  file name, cover from the link's thumbnail or the file's own picture; at = where the part starts in the song) */
+  song?: { title?: string; artist?: string; cover?: string; at?: number; length?: number };
 };
 
 export type EditProps = {

@@ -149,6 +149,38 @@ npx versecraft render --video clip.mp4 --song "Artist - Title.mp3" --start 61 --
 <td align="center" valign="top" width="20%"><img src="docs/previews/36-fit-width-glow.jpg" width="150"><br><b>36</b> · Fit-width glow<br><sub>White words with a deep-blue glow stack in rows that all share one width, so strong words come out huge and small words tiny.</sub></td>
 <td align="center" valign="top" width="20%"><img src="docs/previews/37-red-giant.jpg" width="150"><br><b>37</b> · Red giant<br><sub>Grey heavy capitals in short groups; the stressed word fills the screen in worn red with a small handwritten word on top.</sub></td>
 </tr>
+<tr>
+<td align="center" valign="top" width="20%"><img src="docs/previews/38-golden-subtitle.jpg" width="150"><br><b>38</b> · Golden subtitle<br><sub>One lyric line as a medium geometric-sans subtitle low in the frame, typed letter by letter with a soft edge; it starts orange, warms to gold and fades out when the line is over.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/39-clean-subtitle.jpg" width="150"><br><b>39</b> · Clean subtitle<br><sub>A small white geometric-sans line in the middle of the frame, a whole lyric line at a time with hard cuts; the caption plays first in italic in the same place, sentence by sentence.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/40-justified-rows.jpg" width="150"><br><b>40</b> · Justified rows<br><sub>Light condensed white words in up to three short rows, each row spread to the width of the widest one, so short rows open wide gaps; words land in their final place.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/41-glow-serif-giant.jpg" width="150"><br><b>41</b> · Glow serif, giant word<br><sub>Pale yellow bold serif with a soft glow, a few words at a time in the middle; a held, strong word takes over the frame in giant capitals with the words around it small above and below.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/42-rising-top-line.jpg" width="150"><br><b>42</b> · Rising top line<br><sub>A clean white sans line in the upper part of the frame; each word slides up and fades in as it is sung.</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="20%"><img src="docs/previews/43-marker-two-rows.jpg" width="150"><br><b>43</b> · Marker, two rows<br><sub>Thin white felt-tip capitals in two loose rows across the upper half, widely spaced, each word a little off the line and tilted.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/44-title-then-serif.jpg" width="150"><br><b>44</b> · Title, then serif<br><sub>The first line opens like a film title: bold gold capitals stacked on the left and right with the rest in a swash italic below; after it, small cream serif lines low in the middle.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/45-sung-caslon.jpg" width="150"><br><b>45</b> · Sung Caslon<br><sub>A warm condensed serif in cream with a thin dark-red halo, set big and left-aligned; the word being sung grows syllable by syllable with a hyphen, short phrases come out bigger.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/46-drive-in-caps.jpg" width="150"><br><b>46</b> · Drive-in caps<br><sub>Big white condensed capitals in one or two lines that wipe in with the voice and keep growing, as if the camera drives into them.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/47-control-center.jpg" width="150"><br><b>47</b> · Control Center<br><sub>A phone's control panel on the left shows your song (cover, title, artist), opens into the now-playing card, then whips away; big white condensed words land one at a time beside it and in the middle after.</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="20%"><img src="docs/previews/48-gold-didone.jpg" width="150"><br><b>48</b> · Gold Didone<br><sub>Tall ultra-condensed gold serif words in the middle of a letterboxed picture, with an optional white caption in the black bar above.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/49-difference-italic.jpg" width="150"><br><b>49</b> · Difference italic<br><sub>A small bold italic sans line in the middle that takes the opposite colour of the picture behind it (orange on sky, navy on snow).</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/50-worn-wide-red.jpg" width="150"><br><b>50</b> · Worn wide, red word<br><sub>Heavy wide off-white capitals with a worn print texture stacked in short rows; the stressed word comes in red, much bigger, underneath; some blocks are turned.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/51-spaced-didone.jpg" width="150"><br><b>51</b> · Spaced Didone<br><sub>A white Didone with very wide letter spacing in one row across a letterboxed picture; stressed words in capitals; each new word fades in and the earlier ones dim.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/52-rough-word-bw.jpg" width="150"><br><b>52</b> · Rough word, B&W<br><sub>One condensed heavy word at a time in off-white with rough edges, in the middle of a black-and-white picture.</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="20%"><img src="docs/previews/53-ink-script.jpg" width="150"><br><b>53</b> · Ink script<br><sub>Bold black script printed into the surface of the picture: quick lines build up in a row from the left, slow ones go one big word at a time in the middle.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/54-two-line-caps.jpg" width="150"><br><b>54</b> · Two-line caps<br><sub>Small classic Roman capitals in two tight lines in the middle of the frame, letters fading in with the voice.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/55-mono-karaoke.jpg" width="150"><br><b>55</b> · Mono karaoke<br><sub>A bold italic monospace subtitle low in the frame that builds word by word; the word being sung stays faint until the next one comes.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/56-thin-script.jpg" width="150"><br><b>56</b> · Thin script<br><sub>A thin white calligraphic script line in the middle of the frame, a whole line at a time, fading softly in and out.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/57-quiet-pairs.jpg" width="150"><br><b>57</b> · Quiet pairs<br><sub>Soft grey geometric sans in the middle, two words a row with the second row spread to the first; the word being sung grows syllable by syllable with a hyphen.</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="20%"><img src="docs/previews/58-thin-rounded-word.jpg" width="150"><br><b>58</b> · Thin rounded word<br><sub>One word at a time in thin white rounded capitals in the middle of the frame.</sub></td>
+<td align="center" valign="top" width="20%"><img src="docs/previews/59-didone-word.jpg" width="150"><br><b>59</b> · Didone word<br><sub>One big white Didone capital word at a time in the middle of the frame.</sub></td>
+</tr>
 </table>
 <!-- gallery:end -->
 

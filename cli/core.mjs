@@ -115,6 +115,8 @@ export const fetchAudio = async ({ url, dir, onLog, onProgress }) => {
   const signedIn = fs.existsSync(cookies);
   const args = ['-m', 'yt_dlp', '--encoding', 'utf-8', '--no-playlist', '--no-warnings', '--newline', '--progress', '--js-runtimes', 'node:' + process.execPath,
     ...(signedIn ? ['--cookies', cookies] : []), '-f', 'bestaudio[ext=m4a]/bestaudio/best',
+    // the video's thumbnail becomes the song's cover (templates that show a now-playing card use it)
+    '--write-thumbnail', '--convert-thumbnails', 'jpg', '-o', 'thumbnail:' + path.join(tmp, '.cover.%(ext)s'),
     '--ffmpeg-location', ffmpeg, '-o', path.join(tmp, 'audio.%(ext)s'),
     '--print', 'after_move:%(filepath)s\t%(artist)s\t%(track)s\t%(title)s', String(url).trim()];
   onLog?.('downloading the song');
@@ -149,6 +151,34 @@ export const fetchAudio = async ({ url, dir, onLog, onProgress }) => {
   fs.renameSync(tmp, dir);
   onLog?.('downloaded: ' + name);
   return path.join(dir, name);
+};
+
+/** title, artist and cover of the song, for templates that show what is playing */
+const songMeta = async (song, lyricsSource, o, job) => {
+  let artist = o.artist || '';
+  let title = o.title || '';
+  const hit = /^lrclib:(.+?) - (.+)$/.exec(lyricsSource || '');
+  if (hit) {
+    artist = artist || hit[1];
+    title = title || hit[2];
+  }
+  if (!title) {
+    const stem = path.parse(song).name.replace(/[([].*?[)\]]/g, '').replace(/\b(official|lyrics?|audio|video|hd|4k|remaster(ed)?|sped up|slowed)\b/gi, '').trim();
+    const parts = stem.split(/\s+[-–—]\s+/);
+    if (parts.length >= 2) {
+      artist = artist || parts[0].trim();
+      title = parts.slice(1).join(' - ').trim();
+    } else title = stem.replace(/^[\s_-]+|[\s_-]+$/g, '');
+  }
+  // a cover: the thumbnail kept with a song from a link, or the picture inside the file (mp3/m4a art, or a frame of a music video)
+  const cover = path.join(job, 'cover.jpg');
+  const kept = path.join(path.dirname(song), '.cover.jpg');
+  if (fs.existsSync(kept)) fs.copyFileSync(kept, cover);
+  else {
+    const { ffmpeg } = tools();
+    spawnSync(ffmpeg, ['-v', 'error', '-y', '-i', song, '-map', '0:v:0?', '-frames:v', '1', '-vf', 'scale=600:600:force_original_aspect_ratio=increase,crop=600:600', cover], { windowsHide: true });
+  }
+  return { title, artist, hasCover: fs.existsSync(cover) && fs.statSync(cover).size > 0 };
 };
 
 export const align = async ({ song, start, end, lyrics, artist, title, lang, force, onLog }) => {
@@ -297,13 +327,17 @@ export const makeEdit = async (o) => {
     log('3/4 loading templates');
     const serveUrl = await getBundle(log);
     const { renderMedia, selectComposition } = await import('@remotion/renderer');
+    const meta = await songMeta(o.song, al.data.lyricsSource, o, job);
     const srv = await serveDir(job);
     try {
       const inputProps = {
         lyrics: al.data,
         video: { src: `${srv.url}/video.mp4`, durationInFrames: Math.max(1, Math.floor(vInfo.duration * fps)), startFrom: 0 },
         audio: { src: `${srv.url}/song.wav` },
-        options: { hook: o.hook || undefined, frame: o.frame || undefined, luma: brightness, sideways: !!o.sideways },
+        options: {
+          hook: o.hook || undefined, frame: o.frame || undefined, luma: brightness, sideways: !!o.sideways,
+          song: { title: meta.title, artist: meta.artist, cover: meta.hasCover ? `${srv.url}/cover.jpg` : undefined, at: start, length: songInfo.duration },
+        },
         width,
         height,
         fps,

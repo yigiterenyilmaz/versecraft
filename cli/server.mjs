@@ -90,7 +90,7 @@ const sendFile = (req, res, file) => {
 const uploadPath = (id) => {
   if (!/^[a-f0-9]{16}$/.test(id || '')) throw new Error('bad file id');
   const dir = path.join(UP, id);
-  const name = fs.existsSync(dir) && fs.readdirSync(dir)[0];
+  const name = fs.existsSync(dir) && fs.readdirSync(dir).find((f) => !f.startsWith('.'));
   if (!name) throw new Error('file not found, upload it again');
   return path.join(dir, name);
 };
