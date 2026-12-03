@@ -43,6 +43,45 @@ export type ChunkOpts = {
   balance?: boolean;
   /** let one phrase run over several lyric lines (until maxWords / maxChars) */
   acrossLines?: boolean;
+  /** cut lines so every phrase ends on a strong word (stressed, content word, before punctuation), never on "the" or "upon" */
+  endOnStrong?: boolean;
+};
+
+// small function words in the languages we see most; a phrase should not end on one of them
+const WEAK = new Set(
+  `a an the and or but so to of in on at by for from with as is are was were be am i me my you your he she it we they his her its our their this that these those
+upon into onto over under than then if when while just not no do does did have has had will would can could should all some any
+ve ile da de ki bir bu şu o ben sen biz siz onlar mi mı mu mü için gibi ama fakat çok daha en ne
+el la los las un una y o de del en con por para que se lo mi tu su
+le la les un une et ou de du des en au aux à que qui je tu il elle ne pas
+der die das ein eine und oder zu mit von im in an auf ich du er sie es nicht`.split(/\s+/),
+);
+const bare = (t: string) => t.toLocaleLowerCase().replace(/[^\p{L}\p{N}']+/gu, '');
+/** how good a word is as the last (biggest) word of a phrase */
+export const phraseEndStrength = (w: { text: string; score: number; emph: number }) =>
+  w.score + 0.6 * w.emph + (/[.,!?;:…]$/.test(w.text) ? 0.8 : 0) - (WEAK.has(bare(w.text)) ? 1.6 : 0) + Math.min(bare(w.text).length, 7) * 0.06;
+
+/** split a run of words into phrases of at most maxW words / maxC chars, choosing the cuts so each phrase ends strong */
+const splitStrong = (lw: WordRef[], maxW: number, maxC: number): WordRef[][] => {
+  const n = lw.length;
+  const best: number[] = [0];
+  const from: number[] = [0];
+  for (let j = 1; j <= n; j++) {
+    best[j] = Infinity;
+    for (let i = j - 1; i >= 0 && j - i <= maxW; i--) {
+      const chars = lw.slice(i, j).reduce((a, x) => a + x.text.length + 1, -1);
+      if (j - i > 1 && chars > maxC) break;
+      // every phrase costs a little, a weak last word costs more: cut only when a line is too long or ends weak
+      const c = best[i] + 0.6 + Math.max(0, 1.5 - phraseEndStrength(lw[j - 1])) + (j - i === 1 ? 0.5 : 0);
+      if (c < best[j]) {
+        best[j] = c;
+        from[j] = i;
+      }
+    }
+  }
+  const out: WordRef[][] = [];
+  for (let j = n; j > 0; j = from[j]) out.unshift(lw.slice(from[j], j));
+  return out;
 };
 
 /** split lyric lines into on-screen phrases */
@@ -61,9 +100,10 @@ export const phrases = (ly: Lyrics, o: ChunkOpts = {}): Phrase[] => {
       const cur = parts[parts.length - 1];
       const chars = cur.reduce((s, x) => s + x.text.length + 1, 0) + w.text.length;
       const pause = k > 0 && w.start - lw[k - 1].end > gap;
-      if (cur.length && (cur.length >= maxW || chars > maxC || pause)) parts.push([w]);
+      if (cur.length && (pause || (!o.endOnStrong && (cur.length >= maxW || chars > maxC)))) parts.push([w]);
       else cur.push(w);
     });
+    if (o.endOnStrong) parts = parts.flatMap((p) => (p.length > 1 ? splitStrong(p, maxW, maxC) : [p]));
     if (o.balance) {
       parts = parts.flatMap((p) => {
         const chars = p.reduce((s, x) => s + x.text.length + 1, 0);

@@ -190,8 +190,7 @@ const ladderLayout = (p: Phrase, family: string, r: Region, lang?: string): Plac
   const rowCap = rows.map((row) => Math.max(...row.map((j) => cap[j])));
   const base: number[] = [];
   base[k] = r.h * 0.94;
-  // the giant tucks up into the row above it (its ascenders sit beside that row's words)
-  for (let ri = k - 1; ri >= 0; ri--) base[ri] = base[ri + 1] - rowCap[ri + 1] - (ri === k - 1 ? -r.h * 0.04 : gap);
+  for (let ri = k - 1; ri >= 0; ri--) base[ri] = base[ri + 1] - rowCap[ri + 1] - gap;
   // too tall for the picture: shrink everything around the bottom line
   const top = base[0] - rowCap[0];
   const fit = top < r.h * 0.04 ? (base[k] - r.h * 0.04) / (base[k] - top) : 1;
@@ -225,7 +224,7 @@ const Ladder: React.FC<EditProps> = (props) => {
   const { ready, f } = useFonts(['rakkas']);
   const t = useTime();
   const ly = props.lyrics;
-  const ps = React.useMemo(() => phrases(ly, { maxWords: 5, maxChars: 26, gap: 0.45 }), [ly]);
+  const ps = React.useMemo(() => phrases(ly, { maxWords: 5, maxChars: 26, gap: 0.45, endOnStrong: true }), [ly]);
   const p = ready ? currentPhrase(ps, t) : null;
   return <Stage props={props} frame="letterbox">{p ? <LadderBody p={p} family={f.rakkas} lang={ly.lang} t={t} /> : null}</Stage>;
 };
