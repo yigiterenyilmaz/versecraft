@@ -1,0 +1,255 @@
+[
+  {
+    "id": "01-flip-solo",
+    "name": "Flip solo",
+    "description": "Quiet lines build up in small condensed type; loud lines become giant worn capitals one word at a time on blocks flipping between maroon and cream.",
+    "timing": "loud (chorus-like) lines go word by word, syllable by syllable; in quiet lines only the strongest words break out",
+    "frame": "letterbox"
+  },
+  {
+    "id": "02-serif-cloud",
+    "name": "Serif cloud",
+    "description": "Serif words (some italic) pile up loosely across the top half; a strong line ending turns into a big red word that shrinks while flickering through display fonts.",
+    "timing": "word by word; the finale fires on a strong word that ends a loud line",
+    "frame": "full"
+  },
+  {
+    "id": "03-serif-script",
+    "name": "Serif + script",
+    "description": "Small white serif words stack up; the rhyme word lands in big yellow calligraphy.",
+    "timing": "word by word; the strongest word of each line becomes the script word",
+    "frame": "full"
+  },
+  {
+    "id": "04-sans-cloud",
+    "name": "Sans cloud",
+    "description": "White Helvetica-style words cascade with italic accents; a strong line ending becomes a huge red arched word growing past the frame.",
+    "timing": "word by word; the finale fires on a strong word that ends a loud line",
+    "frame": "full"
+  },
+  {
+    "id": "05-font-cycle",
+    "name": "Font cycle",
+    "description": "A cream serif stack where every stressed word switches to its own display face (condensed, pixel, mono, Didone) and flickers into it.",
+    "timing": "word by word; the strongest word of each line changes font",
+    "frame": "full"
+  },
+  {
+    "id": "06-pink-arc",
+    "name": "Pink arcs",
+    "description": "Bubbly pink rounded type bent into waving arcs; the stressed word strobes on and off as it lands.",
+    "timing": "word by word, two words per curved row",
+    "frame": "full"
+  },
+  {
+    "id": "07-typewriter-serif",
+    "name": "Typewriter serif",
+    "description": "Cream soft serif typed letter by letter in the middle of a letterboxed picture.",
+    "timing": "letters type out while each word is sung",
+    "frame": "letterbox",
+    "hook": true
+  },
+  {
+    "id": "08-speech-kinetic",
+    "name": "Speech kinetic",
+    "description": "Tight bold grotesk in short groups that replace each other; strong words blow up with a glassy gradient and colour fringes.",
+    "timing": "groups of one or two words; size follows how stressed they are",
+    "frame": "full"
+  },
+  {
+    "id": "09-hand-caps",
+    "name": "Handwritten caps",
+    "description": "Pale yellow handwritten capitals, whole line at once, moving between thirds of the frame.",
+    "timing": "one lyric line at a time, ends with a full stop",
+    "frame": "full",
+    "hook": true
+  },
+  {
+    "id": "10-growing-ladder",
+    "name": "Growing ladder",
+    "description": "Heavy soft serif stacked tight; every word is bigger than the one before, ending on a huge word.",
+    "timing": "word by word; size climbs through the phrase",
+    "frame": "letterbox"
+  },
+  {
+    "id": "11-tiny-garamond",
+    "name": "Tiny Garamond",
+    "description": "A very small classic serif line in the centre. Quiet and minimal.",
+    "timing": "one line at a time",
+    "frame": "full",
+    "hook": true
+  },
+  {
+    "id": "12-italic-subs",
+    "name": "Italic subtitles",
+    "description": "White italic sans at the bottom of a letterboxed picture, each line trailing off with \"…\".",
+    "timing": "one line at a time",
+    "frame": "letterbox"
+  },
+  {
+    "id": "13-drift-words",
+    "name": "Drifting words",
+    "description": "Thin small words float up into a wavy line, mixing italic and upright, fading in from faint.",
+    "timing": "word by word, each word settles over half a second",
+    "frame": "full"
+  },
+  {
+    "id": "14-old-tv",
+    "name": "Old TV",
+    "description": "The video plays on a curved old TV screen (bulge, scanlines, vignette, flicker); cream condensed capitals pile up inside the glass and bend with it. Three blinking blocks fill the pauses.",
+    "timing": "word by word; the strongest word of each line takes its own bigger row",
+    "frame": "square",
+    "restyles": true
+  },
+  {
+    "id": "15-spaced-columns",
+    "name": "Spaced columns",
+    "description": "Thin lowercase words spread across the width, each popping in at its own place.",
+    "timing": "word by word in fixed slots across the line",
+    "frame": "full"
+  },
+  {
+    "id": "16-scatter-marker",
+    "name": "Scattered marker",
+    "description": "White felt-tip capitals, loosely spaced and tilted, piling up word by word.",
+    "timing": "word by word",
+    "frame": "full"
+  },
+  {
+    "id": "17-cream-serif-line",
+    "name": "Cream serif line",
+    "description": "Lowercase cream serif building one centred line word by word.",
+    "timing": "word by word",
+    "frame": "full"
+  },
+  {
+    "id": "18-soft-subs",
+    "name": "Soft subtitles",
+    "description": "Light cream geometric sans near the bottom, fading softly between lines.",
+    "timing": "one line at a time with a short fade",
+    "frame": "full"
+  },
+  {
+    "id": "19-condensed-center",
+    "name": "Condensed centre",
+    "description": "Plain white condensed sans across the middle, like a home-video lyric overlay.",
+    "timing": "one line at a time",
+    "frame": "full"
+  },
+  {
+    "id": "20-cinzel-stack",
+    "name": "Engraved caps",
+    "description": "Wide-spaced engraved capitals in soft grey, rows building up near the top.",
+    "timing": "word by word",
+    "frame": "full"
+  },
+  {
+    "id": "21-yellow-word",
+    "name": "One yellow word",
+    "description": "A single small bold yellow word at a time, with an optional caption in the top bar.",
+    "timing": "only the word being sung",
+    "frame": "letterbox",
+    "hook": true
+  },
+  {
+    "id": "22-orange-ladder",
+    "name": "Orange ladder",
+    "description": "Warm orange high-contrast serif, one word per row in a tight staircase, blurring away.",
+    "timing": "word by word; each phrase takes a new corner",
+    "frame": "full"
+  },
+  {
+    "id": "23-gold-caps-word",
+    "name": "Gold caps word",
+    "description": "One gold serif capital word at a time, always the same size, dead centre.",
+    "timing": "only the word being sung",
+    "frame": "full"
+  },
+  {
+    "id": "24-gothic-vhs",
+    "name": "Gothic VHS",
+    "description": "Worn green-grey VHS picture with noise and tracking; embossed white serif words, held notes shown half-sung with \"~\".",
+    "timing": "word by word; held notes hang as \"dea~\" until the word ends; the strongest words of the clip are bigger",
+    "frame": "four3",
+    "restyles": true
+  },
+  {
+    "id": "26-yellow-soft-word",
+    "name": "Soft yellow word",
+    "description": "One rounded yellow word at a time over home-video footage.",
+    "timing": "only the word being sung",
+    "frame": "full"
+  },
+  {
+    "id": "28-glow-block",
+    "name": "Glow block",
+    "description": "Big pale-blue condensed lines in a left block with a cold glow, on black-and-white footage.",
+    "timing": "one phrase at a time",
+    "frame": "full",
+    "restyles": true
+  },
+  {
+    "id": "29-gold-condensed-line",
+    "name": "Gold condensed line",
+    "description": "Warm gold condensed sans line over night footage.",
+    "timing": "one line at a time",
+    "frame": "full"
+  },
+  {
+    "id": "30-book-page",
+    "name": "Book page",
+    "description": "No video: the lyrics are printed on a paper page and the camera jumps from word to word while a ballpoint circles or underlines it.",
+    "timing": "the camera follows the word being sung; strong words get a circle, others an underline; some of the strongest are handwritten",
+    "frame": "full",
+    "restyles": true
+  },
+  {
+    "id": "31-semibold-groups",
+    "name": "Semibold groups",
+    "description": "Small white semibold words in short groups with a soft shadow.",
+    "timing": "short groups split at pauses",
+    "frame": "full"
+  },
+  {
+    "id": "32-film-subs",
+    "name": "Film subtitles",
+    "description": "Times-style white subtitles in the lower third, like a film with dialogue.",
+    "timing": "one line at a time, trailing \"...\"",
+    "frame": "full"
+  },
+  {
+    "id": "33-terminal-type",
+    "name": "Terminal typing",
+    "description": "Small monospace text typed letter by letter at the top left with a blinking block cursor.",
+    "timing": "letters type out while sung; lines pile up",
+    "frame": "full"
+  },
+  {
+    "id": "34-whisper-caps",
+    "name": "Whisper caps",
+    "description": "Tiny, widely spaced serif capitals, half transparent, fading in and out.",
+    "timing": "one line at a time with slow fades",
+    "frame": "letterbox"
+  },
+  {
+    "id": "35-red-justified",
+    "name": "Red justified",
+    "description": "Dark red bold lowercase words fill a fixed justified box, appearing one by one in place.",
+    "timing": "word by word in their final places",
+    "frame": "full"
+  },
+  {
+    "id": "36-fit-width-glow",
+    "name": "Fit-width glow",
+    "description": "White words with a deep-blue glow stack in rows that all share one width, so strong words come out huge and small words tiny.",
+    "timing": "word by word; size comes from how stressed each word is; quiet lines drop to a subtitle",
+    "frame": "full"
+  },
+  {
+    "id": "37-red-giant",
+    "name": "Red giant",
+    "description": "Grey heavy capitals in short groups; the stressed word fills the screen in worn red with a small handwritten word on top.",
+    "timing": "short groups; the strongest word of each line becomes the giant red word",
+    "frame": "full"
+  }
+]

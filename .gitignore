@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+lyricedit.config.json
+out/
+*.mp4
+*.wav
+*.mp3
+docs/previews/.v-*
+!docs/previews/*.mp4

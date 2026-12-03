@@ -1,0 +1,62 @@
+{
+  "name": "lyricedit",
+  "version": "0.1.0",
+  "description": "Turn any video + song into an aesthetic lyric edit. 35 kinetic typography templates, automatic word timing.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "lyricedit": "cli/lyricedit.mjs"
+  },
+  "scripts": {
+    "setup": "node cli/setup.mjs",
+    "ui": "node cli/lyricedit.mjs ui",
+    "studio": "remotion studio remotion/src/index.ts",
+    "catalog": "node cli/catalog.mjs",
+    "previews": "node cli/previews.mjs",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.535",
+    "@remotion/cli": "4.0.535",
+    "@remotion/google-fonts": "4.0.535",
+    "@remotion/layout-utils": "4.0.535",
+    "@remotion/renderer": "4.0.535",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.535"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.10",
+    "typescript": "5.9.2",
+    "esbuild": "0.28.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "lyrics",
+    "lyric-video",
+    "remotion",
+    "kinetic-typography",
+    "whisper",
+    "forced-alignment",
+    "instagram",
+    "reels",
+    "tiktok",
+    "edit"
+  ],
+  "files": [
+    "cli",
+    "python",
+    "remotion",
+    "ui",
+    "templates.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yigiterenyilmaz/lyricedit.git"
+  },
+  "homepage": "https://github.com/yigiterenyilmaz/lyricedit#readme"
+}

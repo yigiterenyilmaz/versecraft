@@ -1,0 +1,8 @@
+# install torch first (see cli/setup.mjs, it picks the CUDA or CPU build), then:
+#   pip install -r python/requirements.txt
+stable-ts>=2.19
+openai-whisper>=20250625
+demucs>=4.0.1
+librosa>=0.10
+soundfile>=0.12
+numpy
