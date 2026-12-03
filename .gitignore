@@ -7,3 +7,4 @@ out/
 *.mp3
 docs/previews/.v-*
 !docs/previews/*.mp4
+__pycache__/

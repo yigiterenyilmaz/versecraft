@@ -13,37 +13,37 @@ export const simpleTemplates: Template[] = [
   {
     id: '03-serif-script',
     name: 'Serif + script',
-    description: 'Small white serif words stack up; the rhyme word lands in big yellow calligraphy.',
-    timing: 'word by word; the strongest word of each line becomes the script word',
+    description: 'White serif words stack in a narrow column one or two per row; the word that ends each phrase lands in big yellow calligraphy.',
+    timing: 'word by word; phrases are cut to end on a strong word, which becomes the script word',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'playfair', weight: 400, size: 56, color: '#FFFFFF', reveal: 'word', layout: 'flow', align: 'left', width: 0.27,
-      leading: 0.98, chunk: { maxWords: 5, maxChars: 24 }, shadow: soft(0.3),
-      emph: { font: 'pinyon', scale: 1.9, color: '#F7D61B', level: 1 },
-      slots: [{ x: 0.2, y: 0.33, anchor: 'left' }, { x: 0.42, y: 0.4, anchor: 'left' }, { x: 0.28, y: 0.52, anchor: 'left' }, { x: 0.46, y: 0.3, anchor: 'left' }],
+      frame: 'full', font: 'playfair', weight: 400, size: 76, color: '#FFFFFF', reveal: 'word', layout: 'flow', align: 'left', width: 0.21,
+      leading: 1.0, chunk: { maxWords: 4, maxChars: 22, endOnStrong: true }, shadow: soft(0.3),
+      emph: { font: 'pinyon', scale: 1.55, color: '#F7D61B', level: 2, phraseEnd: true, ownLine: true },
+      slots: [{ x: 0.2, y: 0.5, anchor: 'left' }, { x: 0.44, y: 0.46, anchor: 'left' }, { x: 0.42, y: 0.43, anchor: 'left' }, { x: 0.3, y: 0.52, anchor: 'left' }],
     }),
   },
   {
     id: '07-typewriter-serif',
     name: 'Typewriter serif',
-    description: 'Cream soft serif typed letter by letter in the middle of a letterboxed picture.',
+    description: 'Cream soft serif typed letter by letter in the middle of a near-square picture, a few words at a time.',
     timing: 'letters type out while each word is sung',
-    frame: 'letterbox', hook: true,
+    frame: 'square', hook: true,
     component: make({
-      frame: 'letterbox', font: 'fraunces', weight: 700, size: 44, color: '#F3E7B0', reveal: 'char', chunk: { maxWords: 7, maxChars: 34 },
+      frame: 'square', font: 'fraunces', weight: 700, size: 46, color: '#F3E7B0', reveal: 'char', chunk: { maxWords: 5, maxChars: 26, endOnStrong: true },
       shadow: soft(0.35), hook: { font: 'inter', size: 25, weight: 700 },
     }),
   },
   {
     id: '09-hand-caps',
     name: 'Handwritten caps',
-    description: 'Pale yellow handwritten capitals, whole line at once, moving between thirds of the frame.',
+    description: 'Pale yellow handwritten capitals, a whole line at once just under the middle of the frame, ending with a full stop.',
     timing: 'one lyric line at a time, ends with a full stop',
     frame: 'full', hook: true,
     component: make({
-      frame: 'full', font: 'patrickHandSC', size: 50, color: '#F2E59B', textCase: 'upper', tracking: 0.04, reveal: 'line', suffix: '.',
-      chunk: { maxWords: 7, maxChars: 30, hold: 1.4 }, width: 0.78, shadow: soft(0.25),
-      slots: [{ x: 0.5, y: 0.24 }, { x: 0.5, y: 0.47 }, { x: 0.5, y: 0.66 }], hook: { font: 'patrickHandSC', size: 46, weight: 400, color: '#F2E59B' },
+      frame: 'full', font: 'patrickHandSC', size: 70, color: '#F2E59B', textCase: 'upper', tracking: 0.04, reveal: 'line', suffix: '.', leading: 1.05,
+      chunk: { maxWords: 10, maxChars: 46, hold: 1.4, acrossLines: true, endOnStrong: true }, width: 0.8, shadow: soft(0.25),
+      at: { x: 0.5, y: 0.49 }, hook: { font: 'patrickHandSC', size: 46, weight: 400, color: '#F2E59B' },
     }),
   },
   {
@@ -53,19 +53,19 @@ export const simpleTemplates: Template[] = [
     timing: 'one line at a time',
     frame: 'full', hook: true,
     component: make({
-      frame: 'full', font: 'ebGaramond', size: 36, color: '#FFFFFF', reveal: 'line', chunk: { maxWords: 8, maxChars: 44 }, shadow: soft(0.5),
+      frame: 'full', font: 'ebGaramond', size: 36, color: '#FFFFFF', reveal: 'line', chunk: { maxWords: 6, maxChars: 30, endOnStrong: true }, shadow: soft(0.5),
       hook: { font: 'ebGaramond', size: 30, weight: 400 },
     }),
   },
   {
     id: '12-italic-subs',
     name: 'Italic subtitles',
-    description: 'White italic sans at the bottom of a letterboxed picture, each line trailing off with "…".',
+    description: 'White italic sans subtitles at the bottom of a 4:3 picture, each short line trailing off with "…".',
     timing: 'one line at a time',
-    frame: 'letterbox',
+    frame: 'four3',
     component: make({
-      frame: 'letterbox', font: 'inter', weight: 500, italic: true, size: 36, color: '#FFFFFF', reveal: 'line', suffix: '…',
-      chunk: { maxWords: 9, maxChars: 46 }, at: { x: 0.5, y: 0.87 }, shadow: soft(0.6),
+      frame: 'four3', font: 'inter', weight: 500, italic: true, size: 44, color: '#FFFFFF', reveal: 'line', suffix: '…', capFirst: true,
+      chunk: { maxWords: 6, maxChars: 30, endOnStrong: true }, at: { x: 0.5, y: 0.92 }, shadow: soft(0.6),
     }),
   },
   {
@@ -82,12 +82,12 @@ export const simpleTemplates: Template[] = [
   {
     id: '15-spaced-columns',
     name: 'Spaced columns',
-    description: 'Thin lowercase words spread across the width, each popping in at its own place.',
+    description: 'Thin lowercase words in three groups spread across the width (left, middle, right), each word popping in at its own place.',
     timing: 'word by word in fixed slots across the line',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'inter', weight: 300, size: 34, color: '#FFFFFF', textCase: 'lower', reveal: 'word', layout: 'columns', stable: true,
-      width: 0.9, chunk: { maxWords: 5, maxChars: 38 }, shadow: soft(0.4),
+      frame: 'full', font: 'inter', weight: 300, size: 66, color: '#FFFFFF', textCase: 'lower', reveal: 'word', layout: 'columns', columnGroups: 3, stable: true,
+      width: 0.92, chunk: { maxWords: 8, maxChars: 40, endOnStrong: true }, shadow: soft(0.4),
     }),
   },
   {
@@ -97,8 +97,9 @@ export const simpleTemplates: Template[] = [
     timing: 'word by word',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'shadowsTwo', size: 60, color: '#FFFFFF', textCase: 'upper', reveal: 'word', layout: 'scatter', width: 0.8,
-      chunk: { maxWords: 6, maxChars: 30 }, at: { x: 0.5, y: 0.3 }, shadow: soft(0.3), leading: 1.25,
+      frame: 'full', font: 'shadowsTwo', size: 92, color: '#FFFFFF', textCase: 'upper', reveal: 'word', layout: 'scatter', width: 0.56, align: 'left',
+      chunk: { maxWords: 6, maxChars: 30, endOnStrong: true }, slots: [{ x: 0.08, y: 0.3, anchor: 'left' }, { x: 0.3, y: 0.32, anchor: 'left' }, { x: 0.2, y: 0.42, anchor: 'left' }],
+      shadow: soft(0.3), leading: 1.25,
     }),
   },
   {
@@ -108,7 +109,7 @@ export const simpleTemplates: Template[] = [
     timing: 'word by word',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'gelasio', size: 40, color: '#F6EED2', textCase: 'lower', reveal: 'word', chunk: { maxWords: 7, maxChars: 34 }, shadow: soft(0.4),
+      frame: 'full', font: 'gelasio', weight: 600, size: 70, color: '#F6EED2', textCase: 'lower', reveal: 'word', chunk: { maxWords: 5, maxChars: 26, endOnStrong: true }, shadow: soft(0.4),
     }),
   },
   {
@@ -118,8 +119,8 @@ export const simpleTemplates: Template[] = [
     timing: 'one line at a time with a short fade',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'poppins', weight: 400, size: 42, color: '#F0E6C0', reveal: 'line', enter: 'fade', enterDur: 0.18, exit: 'fade', exitDur: 0.2,
-      chunk: { maxWords: 8, maxChars: 40 }, at: { x: 0.5, y: 0.74 }, shadow: '0 0 6px rgba(0,0,0,.75), 0 2px 12px rgba(0,0,0,.55)',
+      frame: 'full', font: 'poppins', weight: 400, size: 50, color: '#F0E6C0', reveal: 'line', enter: 'fade', enterDur: 0.18, exit: 'fade', exitDur: 0.2,
+      chunk: { maxWords: 5, maxChars: 26, endOnStrong: true }, at: { x: 0.5, y: 0.87 }, shadow: '0 0 6px rgba(0,0,0,.75), 0 2px 12px rgba(0,0,0,.55)',
     }),
   },
   {
@@ -129,29 +130,30 @@ export const simpleTemplates: Template[] = [
     timing: 'one line at a time',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'barlowCondensed', weight: 500, size: 46, color: '#FFFFFF', reveal: 'line', chunk: { maxWords: 8, maxChars: 38 }, shadow: soft(0.55),
+      frame: 'full', font: 'barlowCondensed', weight: 500, size: 46, color: '#FFFFFF', reveal: 'line', capFirst: true, chunk: { maxWords: 8, maxChars: 38, endOnStrong: true }, shadow: soft(0.55),
     }),
   },
   {
     id: '20-cinzel-stack',
     name: 'Engraved caps',
-    description: 'Wide-spaced engraved capitals in soft grey, rows building up near the top.',
+    description: 'Big wide-spaced engraved capitals in soft grey, Title Case, rows building down from the top over two lyric lines.',
     timing: 'word by word',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'cinzel', weight: 400, size: 46, color: '#E6E6E6', opacity: 0.88, tracking: 0.06, reveal: 'word', leading: 1.35,
-      chunk: { maxWords: 7, maxChars: 34 }, at: { x: 0.5, y: 0.2 }, width: 0.92, shadow: soft(0.6),
+      frame: 'full', font: 'cinzel', weight: 400, size: 92, color: '#E6E6E6', opacity: 0.88, tracking: 0.05, reveal: 'word', leading: 1.12, textCase: 'title',
+      chunk: { maxWords: 10, maxChars: 46, acrossLines: true, endOnStrong: true }, at: { x: 0.08, y: 0.08, anchor: 'top-left' }, width: 0.84,
+      shadow: '0 0 3px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.6)',
     }),
   },
   {
     id: '21-yellow-word',
     name: 'One yellow word',
-    description: 'A single small bold yellow word at a time, with an optional caption in the top bar.',
+    description: 'A single bold yellow word at a time in the middle of a 4:3 picture, with an optional big caption in the top bar.',
     timing: 'only the word being sung',
-    frame: 'letterbox', hook: true,
+    frame: 'four3', hook: true,
     component: make({
-      frame: 'letterbox', font: 'inter', weight: 700, size: 40, color: '#F5E50A', reveal: 'single', chunk: { hold: 0.35 }, shadow: soft(0.5),
-      hook: { font: 'inter', size: 30, weight: 700 },
+      frame: 'four3', font: 'inter', weight: 700, size: 56, color: '#F5E50A', reveal: 'single', chunk: { hold: 0.35 }, shadow: soft(0.5),
+      hook: { font: 'inter', size: 50, weight: 700 },
     }),
   },
   {
@@ -169,11 +171,12 @@ export const simpleTemplates: Template[] = [
   {
     id: '23-gold-caps-word',
     name: 'Gold caps word',
-    description: 'One gold serif capital word at a time, always the same size, dead centre.',
+    description: 'One gold serif capital word at a time, always the same size, low in a letterboxed picture like a film title.',
     timing: 'only the word being sung',
-    frame: 'full',
+    frame: 'letterbox',
     component: make({
-      frame: 'full', font: 'cormorant', weight: 600, size: 64, color: '#F2CF1D', textCase: 'upper', tracking: 0.03, reveal: 'single', chunk: { hold: 0.5 }, shadow: soft(0.3),
+      frame: 'letterbox', font: 'cormorant', weight: 600, size: 86, color: '#F2CF1D', textCase: 'upper', tracking: 0.03, reveal: 'single', chunk: { hold: 0.5 },
+      at: { x: 0.5, y: 0.83 }, shadow: soft(0.3),
     }),
   },
   {
@@ -183,7 +186,7 @@ export const simpleTemplates: Template[] = [
     timing: 'only the word being sung',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'nunito', weight: 700, size: 58, color: '#F2E93F', reveal: 'single', chunk: { hold: 0.4 }, shadow: soft(0.45),
+      frame: 'full', font: 'nunito', weight: 600, size: 74, color: '#F2E93F', reveal: 'single', chunk: { hold: 0.4 }, shadow: soft(0.45),
     }),
   },
   {
@@ -193,7 +196,7 @@ export const simpleTemplates: Template[] = [
     timing: 'one phrase at a time',
     frame: 'full', restyles: true,
     component: make({
-      frame: 'full', grade: 'grayscale(1) contrast(1.12) brightness(.92)', font: 'pathway', size: 96, color: '#DDE6FF', reveal: 'line', align: 'left',
+      frame: 'full', grade: 'grayscale(1) contrast(1.12) brightness(.92)', font: 'pathway', size: 128, color: '#DDE6FF', reveal: 'line', align: 'left',
       width: 0.6, leading: 1.0, chunk: { maxWords: 6, maxChars: 22, balance: true }, at: { x: 0.08, y: 0.5, anchor: 'left' },
       shadow: '0 0 14px rgba(140,165,255,.75), 0 0 3px rgba(200,215,255,.9)',
     }),
@@ -205,7 +208,7 @@ export const simpleTemplates: Template[] = [
     timing: 'one line at a time',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'barlowCondensed', weight: 500, size: 58, color: '#F3C85A', reveal: 'line', chunk: { maxWords: 7, maxChars: 34 }, at: { x: 0.5, y: 0.45 }, shadow: soft(0.5),
+      frame: 'full', font: 'barlowCondensed', weight: 500, size: 110, tracking: -0.015, color: '#F3C85A', reveal: 'line', chunk: { maxWords: 7, maxChars: 34, endOnStrong: true }, at: { x: 0.5, y: 0.5 }, shadow: soft(0.5),
     }),
   },
   {
@@ -215,7 +218,7 @@ export const simpleTemplates: Template[] = [
     timing: 'short groups split at pauses',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'openSans', weight: 600, size: 42, color: '#FFFFFF', reveal: 'line', chunk: { maxWords: 4, maxChars: 26, gap: 0.3 }, shadow: '0 2px 6px rgba(0,0,0,.55)',
+      frame: 'full', font: 'openSans', weight: 600, size: 42, color: '#FFFFFF', reveal: 'line', chunk: { maxWords: 3, maxChars: 20, gap: 0.3, endOnStrong: true }, shadow: '0 2px 6px rgba(0,0,0,.55)',
     }),
   },
   {
@@ -225,7 +228,7 @@ export const simpleTemplates: Template[] = [
     timing: 'one line at a time, trailing "..."',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'tinos', size: 44, color: '#FFFFFF', reveal: 'line', suffix: '...', chunk: { maxWords: 8, maxChars: 42 }, at: { x: 0.5, y: 0.8 },
+      frame: 'full', font: 'tinos', size: 44, color: '#FFFFFF', reveal: 'line', suffix: '...', capFirst: true, chunk: { maxWords: 6, maxChars: 32, endOnStrong: true }, at: { x: 0.5, y: 0.87 },
       shadow: '0 0 5px rgba(0,0,0,.95), 0 0 2px #000, 0 2px 10px rgba(0,0,0,.6)',
     }),
   },
@@ -236,8 +239,8 @@ export const simpleTemplates: Template[] = [
     timing: 'letters type out while sung; lines pile up',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'courierPrime', size: 36, color: '#FFFFFF', reveal: 'char', cursor: true, align: 'left', leading: 1.25, breakLines: true,
-      chunk: { maxWords: 14, maxChars: 64, acrossLines: true, gap: 1.6 }, width: 0.72, at: { x: 0.08, y: 0.3, anchor: 'top-left' }, shadow: '0 1px 4px rgba(0,0,0,.5)',
+      frame: 'full', font: 'courierPrime', size: 50, color: '#FFFFFF', reveal: 'char', cursor: true, align: 'left', leading: 1.2, breakLines: true,
+      chunk: { maxWords: 20, maxChars: 96, acrossLines: true, gap: 2.6 }, width: 0.64, at: { x: 0.17, y: 0.31, anchor: 'top-left' }, shadow: '0 1px 4px rgba(0,0,0,.5)',
     }),
   },
   {
@@ -258,8 +261,8 @@ export const simpleTemplates: Template[] = [
     timing: 'word by word in their final places',
     frame: 'full',
     component: make({
-      frame: 'full', font: 'arimo', weight: 700, size: 70, color: '#A0101E', textCase: 'lower', reveal: 'word', layout: 'justify', stable: true, leading: 1.05,
-      width: 0.62, chunk: { maxWords: 6, maxChars: 30 }, at: { x: 0.5, y: 0.36 },
+      frame: 'full', font: 'arimo', weight: 700, size: 130, sizeByWidth: true, color: '#A0101E', textCase: 'lower', reveal: 'word', layout: 'justify', stable: true, leading: 1.0,
+      width: 0.6, chunk: { maxWords: 5, maxChars: 22, endOnStrong: true }, at: { x: 0.5, y: 0.36 },
     }),
   },
 ];

@@ -303,6 +303,9 @@ def score_words(words, line_of, voc, mix, sr):
         x = db[i:j]
         return float(np.mean(np.sort(x)[len(x) // 2:])) if len(x) else -80.0
 
+    if not words:
+        # nothing was sung in the range (or every word was dropped): no emphasis to compute
+        return beats, tempo, {}
     for w in words:
         w["dur"] = w["end"] - w["start"]
         w["db"] = seg_db(w["start"], w["end"])
@@ -425,6 +428,8 @@ def main():
     line_of = [li for li, ln in enumerate(lines) for _ in ln]
     keep = [i for i, w in enumerate(words) if w["end"] > 0.05 and w["start"] < seg - 0.05]
     words = [words[i] for i in keep]
+    if not words:
+        sys.exit("no vocals found in this range")
     line_of = [line_of[i] for i in keep]
     for w in words:
         w["start"] = round(max(0.0, w["start"]), 3)

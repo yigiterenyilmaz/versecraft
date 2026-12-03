@@ -1,5 +1,5 @@
 import React from 'react';
-import { random } from 'remotion';
+import { random, useVideoConfig } from 'remotion';
 import { type FontKey, useFonts } from './fonts';
 import { type ChunkOpts, type Phrase, allWords, currentPhrase, currentWord, phrases, prog, syllables, typed, upper, lower, useTime } from './lyrics';
 import { HookBar, InRegion, Stage, useUnit } from './Stage';
@@ -18,8 +18,11 @@ export type KineticCfg = {
   italic?: boolean;
   /** font size in px on a 1080px-wide canvas */
   size: number;
+  /** size follows the frame's width instead of its short side (type that fills a box across a wide picture) */
+  sizeByWidth?: boolean;
   color: string;
-  textCase?: 'upper' | 'lower' | 'none';
+  /** title: every word starts with a capital */
+  textCase?: 'upper' | 'lower' | 'title' | 'none';
   tracking?: number;
   leading?: number;
   shadow?: string;
@@ -28,6 +31,8 @@ export type KineticCfg = {
   reveal: 'line' | 'word' | 'char' | 'single';
   chunk?: ChunkOpts;
   layout?: 'flow' | 'stack' | 'columns' | 'scatter' | 'justify';
+  /** columns layout: gather the words into this many groups ("and i could · tell you · where it's from") */
+  columnGroups?: number;
   /** start a new row where a lyric line starts inside a phrase */
   breakLines?: boolean;
   /** keep every word's final place from the start (words fill in instead of re-centring) */
@@ -42,9 +47,11 @@ export type KineticCfg = {
   enterDur?: number;
   exit?: 'cut' | 'fade' | 'blur';
   exitDur?: number;
-  emph?: { level?: 1 | 2; scale?: number; color?: string; font?: FontKey; weight?: number; italic?: boolean; ownLine?: boolean };
-  /** appended to the last word of a lyric line */
+  emph?: { level?: 1 | 2; /** the last word of every phrase (of two or more words) is emphasised too */ phraseEnd?: boolean; scale?: number; color?: string; font?: FontKey; weight?: number; italic?: boolean; ownLine?: boolean };
+  /** appended to the last word of a lyric line (replaces a trailing comma) */
   suffix?: string;
+  /** every phrase starts with a capital, like a subtitle */
+  capFirst?: boolean;
   /** baseline wave, in em */
   wave?: number;
   /** some words in italic, chosen by a fixed seed */
@@ -62,13 +69,15 @@ export type KineticCfg = {
   look?: 'vhs' | 'crt';
 };
 
-const applyCase = (s: string, c: KineticCfg['textCase'], lang?: string) => (c === 'upper' ? upper(s, lang) : c === 'lower' ? lower(s, lang) : s);
+const applyCase = (s: string, c: KineticCfg['textCase'], lang?: string) =>
+  c === 'upper' ? upper(s, lang) : c === 'lower' ? lower(s, lang) : c === 'title' ? upper(s.slice(0, 1), lang) + s.slice(1) : s;
 
 export const Kinetic: React.FC<{ cfg: KineticCfg; props: EditProps }> = ({ cfg, props }) => {
   const keys = [cfg.font, ...(cfg.emph?.font ? [cfg.emph.font] : []), ...(cfg.hook ? [cfg.hook.font] : []), ...(cfg.extraFonts ?? [])];
   const { ready, f } = useFonts(Array.from(new Set(keys)));
   const t = useTime();
   const u = useUnit();
+  const { width: frameW } = useVideoConfig();
   const ly = props.lyrics;
   const ps = React.useMemo(() => phrases(ly, cfg.chunk), [ly, cfg.chunk]);
   const words = React.useMemo(() => allWords(ly), [ly]);
@@ -90,18 +99,20 @@ export const Kinetic: React.FC<{ cfg: KineticCfg; props: EditProps }> = ({ cfg, 
   }
 
   const spot: Spot = p && cfg.slots?.length ? cfg.slots[p.i % cfg.slots.length] : cfg.at ?? { x: 0.5, y: 0.5 };
-  const size = cfg.size * u;
+  const size = cfg.size * (cfg.sizeByWidth ? frameW / 1080 : u);
   const lvl = cfg.emph?.level ?? 1;
   const exitDur = cfg.exitDur ?? 0.25;
   const exitK = p && cfg.exit && cfg.exit !== 'cut' ? 1 - prog(t, p.hide - exitDur, p.hide) : 1;
-  const lineEnd = (w: WordRef) => w.last;
+  // phrases that run over lyric lines end where the phrase ends; otherwise a lyric line ends at its last word
+  const lineEnd = (w: WordRef) => (cfg.chunk?.acrossLines || cfg.chunk?.endOnStrong ? !!p && w.global === p.words[p.words.length - 1].global : w.last);
 
   const els = list.map((w, k) => {
     const shownNow = cfg.reveal === 'line' ? true : t >= w.start - 0.02;
     if (!shownNow && !cfg.stable) return null;
-    const isE = cfg.emph && w.emph >= lvl;
+    const isE = !!cfg.emph && (w.emph >= lvl || (!!cfg.emph.phraseEnd && cfg.reveal !== 'single' && k === list.length - 1 && list.length > 1));
     let text = applyCase(w.text, cfg.textCase, ly.lang);
-    if (cfg.suffix && lineEnd(w) && !/[.!?…,]$/.test(text)) text += cfg.suffix;
+    if (cfg.capFirst && k === 0) text = upper(text.slice(0, 1), ly.lang) + text.slice(1);
+    if (cfg.suffix && lineEnd(w) && !/[!?…]$/.test(text)) text = text.replace(/[.,;:]+$/, '') + cfg.suffix;
     if (cfg.reveal === 'char' && shownNow) text = typed({ ...w, text }, t);
     if (cfg.tilde && w.held && shownNow && t < w.start + (w.end - w.start) * 0.7) {
       const syl = syllables(text);
@@ -167,6 +178,24 @@ export const Kinetic: React.FC<{ cfg: KineticCfg; props: EditProps }> = ({ cfg, 
     );
   });
 
+  // columns in groups: cut the phrase into n runs of about the same length, each run one column
+  let items: React.ReactNode[] = els;
+  if (cfg.layout === 'columns' && cfg.columnGroups && list.length > cfg.columnGroups) {
+    const n = cfg.columnGroups;
+    const total = list.reduce((a, w) => a + w.text.length + 1, 0);
+    const groups: React.ReactNode[][] = Array.from({ length: n }, () => []);
+    let acc = 0;
+    list.forEach((w, k) => {
+      const g = Math.min(n - 1, Math.floor(((acc + (w.text.length + 1) / 2) / total) * n));
+      groups[g].push(els[k]);
+      acc += w.text.length + 1;
+    });
+    items = groups.filter((g) => g.length).map((g, gi) => (
+      <span key={'g' + gi} style={{ display: 'inline-flex', gap: '0.26em', alignItems: 'baseline', whiteSpace: 'pre' }}>
+        {g}
+      </span>
+    ));
+  }
   const flexDir = cfg.layout === 'stack' ? 'column' : 'row';
   const justify = cfg.layout === 'columns' ? 'space-between' : cfg.align === 'left' ? 'flex-start' : cfg.align === 'right' ? 'flex-end' : 'center';
   const block = cfg.layout === 'justify' ? (
@@ -203,7 +232,7 @@ export const Kinetic: React.FC<{ cfg: KineticCfg; props: EditProps }> = ({ cfg, 
         opacity: (cfg.opacity ?? 1) * exitK,
       }}
     >
-      {els}
+      {items}
     </div>
   );
 

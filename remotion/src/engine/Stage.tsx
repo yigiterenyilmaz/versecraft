@@ -3,13 +3,18 @@ import { AbsoluteFill, Audio, Loop, OffthreadVideo, interpolate, random, staticF
 import type { EditProps, FrameKind } from './types';
 
 export type Region = { x: number; y: number; w: number; h: number; W: number; H: number };
-const RegionCtx = createContext<Region>({ x: 0, y: 0, w: 1080, h: 1920, W: 1080, H: 1920 });
-/** the rectangle the video occupies; templates place text relative to it */
-export const useRegion = () => useContext(RegionCtx);
-/** 1 unit = 1px on a 1080px-wide vertical canvas; scales with the output size */
+const RegionCtx = createContext<Region | null>(null);
+/** the rectangle the video occupies; templates place text relative to it (outside a Stage: the whole frame) */
+export const useRegion = (): Region => {
+  const r = useContext(RegionCtx);
+  const { width, height } = useVideoConfig();
+  return r ?? { x: 0, y: 0, w: width, h: height, W: width, H: height };
+};
+/** px per design px: sizes are given for a 1080px-wide portrait frame and follow the frame's short side,
+ *  so a landscape or square edit gets type of the same size relative to its height as a portrait one has to its width */
 export const useUnit = () => {
   const { width, height } = useVideoConfig();
-  return Math.min(width, height * (9 / 16)) / 1080;
+  return Math.min(width, height) / 1080;
 };
 
 const regionFor = (kind: FrameKind, W: number, H: number): Region => {
@@ -118,7 +123,9 @@ export type StageProps = {
 export const Stage: React.FC<StageProps> = ({ props, frame, bg = '#000', grade, overPicture, wrapPicture, noVideo, children }) => {
   const { width: W, height: H, durationInFrames, fps } = useVideoConfig();
   const kind = props.options?.frame ?? frame;
-  const r = regionFor(kind, W, H);
+  const sideways = props.options?.sideways;
+  // turned sideways, everything is laid out on a landscape canvas that is then rotated into the frame
+  const r = sideways ? regionFor(kind, H, W) : regionFor(kind, W, H);
   const pic = (
     <div
       style={{
@@ -134,7 +141,6 @@ export const Stage: React.FC<StageProps> = ({ props, frame, bg = '#000', grade, 
     </div>
   );
   const fadeOut = Math.max(1, durationInFrames - Math.round(fps * 0.35));
-  const sideways = props.options?.sideways;
   const inner = (
     <RegionCtx.Provider value={r}>
       {wrapPicture ? wrapPicture(pic, r) : pic}

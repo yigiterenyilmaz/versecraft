@@ -51,6 +51,7 @@ export type ChunkOpts = {
 const WEAK = new Set(
   `a an the and or but so to of in on at by for from with as is are was were be am i me my you your he she it we they his her its our their this that these those
 upon into onto over under than then if when while just not no do does did have has had will would can could should all some any
+because cause 'cause till until 'til like about what where who how why there here gonna wanna i'm you're it's
 ve ile da de ki bir bu şu o ben sen biz siz onlar mi mı mu mü için gibi ama fakat çok daha en ne
 el la los las un una y o de del en con por para que se lo mi tu su
 le la les un une et ou de du des en au aux à que qui je tu il elle ne pas

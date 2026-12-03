@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, useVideoConfig } from 'remotion';
 import { measureText } from '@remotion/layout-utils';
 import { Grain, WornDefs } from '../engine/fx';
 import { useFonts } from '../engine/fonts';
@@ -16,12 +16,15 @@ const BookPage: React.FC<EditProps> = (props) => {
   const { ready, f } = useFonts(['ebGaramond', 'caveat']);
   const t = useTime();
   const u = useUnit();
-  const r = useRegion();
+  // the whole frame (this runs outside the Stage, where there is no picture region yet)
+  const { width: VW, height: VH } = useVideoConfig();
+  const r = { x: 0, y: 0, w: VW, h: VH };
   const ly = props.lyrics;
   const words = React.useMemo(() => allWords(ly), [ly]);
-  const FS = 118 * u;
+  // as in the reference the camera is right on the paper: one word fills most of the width
+  const FS = Math.min(r.w * 0.36, r.h * 0.5);
   const lineH = FS * 1.32;
-  const pageW = r.w * 3.4;
+  const pageW = FS * 14;
 
   // typeset every word of the clip on one big page, so the camera can travel to it
   const placed = React.useMemo<Placed[]>(() => {
@@ -43,16 +46,19 @@ const BookPage: React.FC<EditProps> = (props) => {
     return out;
   }, [ready, words, f, FS, lineH, pageW]);
 
-  const cur = ready ? currentWord(placed, t, 1.2) ?? placed.filter((w) => w.start <= t).pop() ?? placed[0] : null;
+  const sung = ready ? currentWord(placed, t, 0.35) : null;
+  const cur = ready ? sung ?? placed.filter((w) => w.start <= t).pop() ?? placed[0] : null;
+  // between sung words the picture cuts in (the reference intercuts close-ups of the singer)
+  const onPage = !!sung || !props.video?.src;
   const camX = cur ? cur.x + cur.w / 2 : 0;
   const camY = cur ? cur.y + FS * 0.55 : 0;
   const zoom = cur ? 1 + 0.05 * prog(t, cur.start, cur.start + 2.5) : 1;
   const drawn = cur ? prog(t, cur.start, cur.start + 0.28) : 0;
 
   return (
-    <Stage props={props} frame="full" bg="#F3F0E8" noVideo>
-      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, #F7F4EC 0%, #EDE8DC 70%, #DCD5C6 100%)' }} />
-      {cur ? (
+    <Stage props={props} frame="full" bg="#F3F0E8" grade="grayscale(1) contrast(1.15)">
+      {onPage ? <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, #F7F4EC 0%, #EDE8DC 70%, #DCD5C6 100%)' }} /> : null}
+      {cur && onPage ? (
         <div
           style={{
             position: 'absolute',
@@ -84,7 +90,7 @@ const BookPage: React.FC<EditProps> = (props) => {
           <PenMark w={cur} fs={FS} k={drawn} ellipse={cur.emph >= 1 || cur.text.length <= 3} />
         </div>
       ) : null}
-      <Grain opacity={0.22} scale={1.1} blend="multiply" />
+      {onPage ? <Grain opacity={0.22} scale={1.1} blend="multiply" /> : null}
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, transparent 60%, rgba(60,50,30,.18) 100%)' }} />
     </Stage>
   );
@@ -157,10 +163,10 @@ const FitWidth: React.FC<EditProps> = (props) => {
   const weightOf = (w: WordRef) => (w.emph >= 1 || w.score > 0.3 ? 1 : 0.42);
   return (
     <Stage props={props} frame="full">
-      <div style={{ position: 'absolute', left: r.x + (r.w - W) / 2, top: r.y + r.h * 0.07, width: W, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{ position: 'absolute', left: r.x + (r.w - W) / 2, top: r.y + r.h * 0.12, width: W, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         {rows.map((row, ri) => {
           if (!row.some((w) => t >= w.start - 0.02)) return null;
-          const m = row.map((w) => measureText({ text: w.text, fontFamily: f.openSans, fontSize: 100, fontWeight: w.emph >= 1 ? '800' : '600' }).width * weightOf(w));
+          const m = row.map((w) => measureText({ text: w.text, fontFamily: f.openSans, fontSize: 100, fontWeight: w.emph >= 1 ? '600' : '400' }).width * weightOf(w));
           const k = W / Math.max(1, m.reduce((a, b) => a + b, 0) + 12 * (row.length - 1));
           return (
             <div key={ri} style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 10, lineHeight: 0.92 }}>
@@ -169,7 +175,7 @@ const FitWidth: React.FC<EditProps> = (props) => {
                   key={w.global}
                   style={{
                     fontFamily: f.openSans,
-                    fontWeight: w.emph >= 1 ? 800 : 600,
+                    fontWeight: w.emph >= 1 ? 600 : 400,
                     fontSize: Math.min(260 * u, 100 * k * weightOf(w)),
                     color: '#fff',
                     textShadow: glow,
@@ -239,7 +245,7 @@ export const specialTemplates: Template[] = [
   {
     id: '30-book-page',
     name: 'Book page',
-    description: 'No video: the lyrics are printed on a paper page and the camera jumps from word to word while a ballpoint circles or underlines it.',
+    description: 'The lyrics are printed on a paper page; the camera sits right on the word being sung while a ballpoint circles or underlines it, and the black-and-white picture cuts in between words.',
     timing: 'the camera follows the word being sung; strong words get a circle, others an underline; some of the strongest are handwritten',
     frame: 'full', restyles: true,
     component: BookPage,
