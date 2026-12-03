@@ -5,7 +5,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { CACHE, ROOT, align, makeEdit, probe } from './core.mjs';
+import { CACHE, ROOT, align, fetchAudio, makeEdit, probe } from './core.mjs';
+import { login, signIn, signOut } from './youtube.mjs';
 
 const PORT = +(process.env.VERSECRAFT_PORT || 4747);
 const UP = path.join(CACHE, 'uploads');
@@ -26,10 +27,11 @@ const catalog = () => {
 /* ---------------------------------------------------------------- jobs, one at a time */
 const jobs = new Map();
 let queue = Promise.resolve();
-const startJob = (kind, fn) => {
+const startJob = (kind, fn, { now = false } = {}) => {
   const j = { id: crypto.randomBytes(6).toString('hex'), kind, state: 'queued', progress: 0, log: [], result: null, error: null };
   jobs.set(j.id, j);
-  queue = queue.then(async () => {
+  // downloads do not wait behind a render
+  const go = async () => {
     j.state = 'running';
     try {
       j.result = await fn(j);
@@ -39,7 +41,9 @@ const startJob = (kind, fn) => {
       j.error = e.message;
       j.state = 'error';
     }
-  });
+  };
+  if (now) go();
+  else queue = queue.then(go);
   return j;
 };
 
@@ -129,6 +133,33 @@ const server = http.createServer(async (req, res) => {
       }
       const info = await probe(path.join(dir, name));
       return send(res, 200, { id, name, ...info });
+    }
+
+    // "Sign in with YouTube": state, start (opens a sign-in window), sign out
+    if (req.method === 'GET' && p === '/api/youtube') return send(res, 200, login);
+    if (req.method === 'POST' && p === '/api/youtube/login') {
+      signIn();
+      return send(res, 200, login);
+    }
+    if (req.method === 'POST' && p === '/api/youtube/logout') {
+      signOut();
+      return send(res, 200, login);
+    }
+
+    if (req.method === 'POST' && p === '/api/fetch') {
+      // a song from a link: downloaded into uploads/<id>/ like an upload, so the rest works the same
+      const b = await readJson(req);
+      const link = String(b.url || '').trim();
+      const id = crypto.createHash('sha1').update('link:' + link).digest('hex').slice(0, 16);
+      const j = startJob(
+        'fetch',
+        async (job) => {
+          const file = await fetchAudio({ url: link, dir: path.join(UP, id), onLog: (l) => job.log.push(l), onProgress: (k) => (job.progress = k * 0.98) });
+          return { id, name: path.basename(file), ...(await probe(file)) };
+        },
+        { now: true },
+      );
+      return send(res, 200, { job: j.id });
     }
 
     if (req.method === 'POST' && p === '/api/align') {

@@ -91,6 +91,66 @@ const hashFile = (file) => {
 };
 
 /** word timings for [start, end] of a song; cached, so trying other templates is instant */
+/** a file name the aligner can read "Artist - Title" from; keeps accents, drops only what file systems refuse */
+const songFileName = (artist, track, title) => {
+  const ok = (v) => v && v !== 'NA';
+  const base = ok(artist) && ok(track) ? `${artist.split(/,\s*/)[0]} - ${track}` : ok(title) ? title : 'song';
+  return base.replace(/[\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) || 'song';
+};
+
+/**
+ * download the audio of a link (YouTube, YouTube Music, SoundCloud and whatever else yt-dlp knows) into dir.
+ * The same link is downloaded once and reused. Resolves to the file path.
+ */
+export const fetchAudio = async ({ url, dir, onLog, onProgress }) => {
+  const { python, ffmpeg } = tools();
+  if (!/^https?:\/\/\S+$/i.test(String(url || '').trim())) throw new Error('paste a link that starts with http(s)://');
+  const have = fs.existsSync(dir) && fs.readdirSync(dir).filter((f) => !f.startsWith('.'));
+  if (have && have.length) return path.join(dir, have[0]);
+  const tmp = dir + '.part';
+  fs.rmSync(tmp, { recursive: true, force: true });
+  fs.mkdirSync(tmp, { recursive: true });
+  // signed in with "Sign in with YouTube" (cli/youtube.mjs): the person's own session, for songs YouTube keeps behind a sign-in
+  const cookies = path.join(CACHE, 'youtube-cookies.txt');
+  const signedIn = fs.existsSync(cookies);
+  const args = ['-m', 'yt_dlp', '--encoding', 'utf-8', '--no-playlist', '--no-warnings', '--newline', '--progress', '--js-runtimes', 'node:' + process.execPath,
+    ...(signedIn ? ['--cookies', cookies] : []), '-f', 'bestaudio[ext=m4a]/bestaudio/best',
+    '--ffmpeg-location', ffmpeg, '-o', path.join(tmp, 'audio.%(ext)s'),
+    '--print', 'after_move:%(filepath)s\t%(artist)s\t%(track)s\t%(title)s', String(url).trim()];
+  onLog?.('downloading the song');
+  const lines = await new Promise((resolve, reject) => {
+    const p = spawn(python, args, { windowsHide: true });
+    let out = '';
+    let err = '';
+    const read = (d) => {
+      d.toString().split(/\r?\n/).forEach((l) => {
+        const m = l.match(/\[download\]\s+([\d.]+)%/);
+        if (m) onProgress?.(+m[1] / 100);
+      });
+    };
+    p.stdout.on('data', (d) => { out += d; read(d); });
+    p.stderr.on('data', (d) => { err += d; read(d); });
+    p.on('error', reject);
+    p.on('close', (code) => {
+      if (code === 0) return resolve(out.split(/\r?\n/).filter((l) => l.includes('\t')));
+      const why = (err.match(/ERROR: (.*)/) || [])[1];
+      if (/No module named yt_dlp/.test(err)) return reject(new Error('yt-dlp is not installed: run "npm run setup" again'));
+      // the web UI shows its "Sign in with YouTube" button on SIGNIN
+      if (/confirm you.?re not a bot|Sign in to confirm|sign in to confirm your age|members-only|cookies/i.test(err))
+        return reject(new Error(signedIn ? 'SIGNIN: YouTube still asks for a sign-in. Sign in again, or drop the song file instead.' : 'SIGNIN: YouTube wants a signed-in account for this song. Sign in with YouTube, then try the link again.'));
+      reject(new Error(why ? 'download failed: ' + why : 'download failed\n' + err.slice(-800)));
+    });
+  });
+  const [file, artist, track, title] = (lines.pop() || '').split('\t');
+  if (!file || !fs.existsSync(file)) throw new Error('download failed: no audio came back');
+  const name = songFileName(artist, track, title) + path.extname(file);
+  fs.renameSync(file, path.join(tmp, name));
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.renameSync(tmp, dir);
+  onLog?.('downloaded: ' + name);
+  return path.join(dir, name);
+};
+
 export const align = async ({ song, start, end, lyrics, artist, title, lang, force, onLog }) => {
   const { ffmpeg, python } = tools();
   const key = crypto
@@ -202,6 +262,11 @@ export const makeEdit = async (o) => {
   const fps = o.fps || 30;
   const [width, height] = parseSize(o.size);
   if (!fs.existsSync(o.video)) throw new Error(`video not found: ${o.video}`);
+  // the song can be a link (YouTube and others): fetched once into the cache
+  if (/^https?:\/\//i.test(String(o.song))) {
+    const dir = path.join(CACHE, 'links', crypto.createHash('sha1').update('link:' + String(o.song).trim()).digest('hex').slice(0, 16));
+    o = { ...o, song: await fetchAudio({ url: o.song, dir, onLog: log }) };
+  }
   if (!fs.existsSync(o.song)) throw new Error(`song not found: ${o.song}`);
   const songInfo = await probe(o.song);
   const start = Math.max(0, +o.start || 0);

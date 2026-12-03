@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- the faces of the templates, for the moving band at the top -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Arimo:wght@700&family=Bebas+Neue&family=Cinzel&family=Cormorant:wght@600&family=Courier+Prime&family=Fraunces:opsz,wght@9..144,700&family=Fredoka:wght@700&family=Gloock&family=Inter+Tight:ital,wght@1,800&family=Oswald:wght@700&family=Pathway+Gothic+One&family=Patrick+Hand+SC&family=Pinyon+Script&family=Playfair+Display:ital,wght@1,900&family=Rakkas&family=Shadows+Into+Light+Two&family=Shrikhand&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:#08080a; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.06); --stroke:rgba(255,255,255,.08); --stroke2:rgba(255,255,255,.16);
@@ -22,15 +24,71 @@
                 radial-gradient(900px 700px at 50% 120%, rgba(227,154,59,.06), transparent 60%); }
   .wrap { width:min(1240px, calc(100% - 48px)); margin:0 auto; }
 
-  /* header */
-  header { padding:56px 0 34px; text-align:center; }
-  .brand { font:italic 400 64px/1 var(--serif); letter-spacing:-.01em; margin:0; }
-  .brand span { background:linear-gradient(100deg, var(--gold), var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .tag { color:var(--dim); margin:14px auto 0; max-width:560px; font-size:15.5px; }
-  .steps { display:flex; justify-content:center; gap:8px; margin-top:26px; flex-wrap:wrap; }
-  .steps a { color:var(--dim); text-decoration:none; font-size:12.5px; padding:6px 12px; border:1px solid var(--stroke); border-radius:99px; background:var(--panel); transition:.2s; }
-  .steps a:hover { color:var(--text); border-color:var(--stroke2); }
-  .steps a.done { color:var(--ok); border-color:rgba(127,220,160,.3); }
+  /* moving band of template type */
+  .band { position:relative; overflow:hidden; padding:14px 0 10px; border-bottom:1px solid var(--stroke);
+    background:linear-gradient(180deg, rgba(255,255,255,.025), transparent);
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image:linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .lane { display:flex; width:max-content; align-items:center; gap:34px; padding-right:34px; height:78px; animation:lane linear infinite; will-change:transform; }
+  .lane.rev { animation-direction:reverse; }
+  .band:hover .lane { animation-play-state:paused; }
+  @keyframes lane { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .lane { animation:none; } }
+  .lane .bw { white-space:nowrap; line-height:1; display:inline-flex; align-items:center; cursor:default; transition:transform .25s; }
+  .lane .bw:hover { transform:scale(1.08) rotate(-1deg); }
+  .lane .dot { width:5px; height:5px; border-radius:50%; background:var(--gold); opacity:.45; flex:none; }
+  .lane .chip { padding:6px 14px 4px; border-radius:6px; }
+  .lane .arc { display:inline-block; }
+
+  /* top bar */
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:22px 0 0; }
+  .logo { font:italic 400 30px/1 var(--serif); letter-spacing:-.01em; color:var(--text); text-decoration:none; }
+  .logo span { color:var(--gold); }
+  .toplinks { display:flex; gap:6px; }
+  .toplinks a { color:var(--dim); text-decoration:none; font-size:13px; padding:8px 14px; border-radius:99px; border:1px solid transparent; transition:.2s; }
+  .toplinks a:hover { color:var(--text); border-color:var(--stroke); background:var(--panel); }
+
+  /* hero: copy on the left, live template previews in phones on the right */
+  header.hero { display:grid; grid-template-columns:1.08fr .92fr; gap:40px; align-items:center; padding:46px 0 64px; position:relative; isolation:isolate; }
+  header.hero::before { content:''; position:absolute; right:4%; top:50%; width:620px; height:620px; transform:translateY(-50%); z-index:-1; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(242,207,107,.17), rgba(227,154,59,.05) 60%, transparent); }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; color:#e9dcb4; font:600 11px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; }
+  .eyebrow .pulse { width:7px; height:7px; border-radius:50%; background:var(--gold); animation:pulse 2.4s infinite; }
+  @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(242,207,107,.55); } 70%,100% { box-shadow:0 0 0 9px rgba(242,207,107,0); } }
+  .headline { margin:20px 0 0; font:400 clamp(56px, 6.6vw, 96px)/.92 var(--serif); letter-spacing:-.025em; }
+  .headline em { font-style:italic; background:linear-gradient(100deg, #f7dc8a, var(--gold) 35%, var(--gold2) 70%, #f7dc8a); background-size:220% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent; animation:sheen 9s ease-in-out infinite; padding-right:.08em; }
+  @keyframes sheen { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+  .tag { color:var(--dim); margin:22px 0 0; max-width:500px; font-size:16px; line-height:1.65; }
+  .cta { display:flex; gap:12px; margin-top:30px; flex-wrap:wrap; }
+  .cta a { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:14px; font:600 14px/1 var(--sans); text-decoration:none; transition:.2s; }
+  .cta .go { background:linear-gradient(100deg, var(--gold), var(--gold2)); color:#1a1408; box-shadow:0 10px 30px -10px rgba(242,180,80,.55); }
+  .cta .go:hover { transform:translateY(-1px); box-shadow:0 14px 36px -10px rgba(242,180,80,.7); }
+  .cta .ghost { color:var(--text); border:1px solid var(--stroke2); background:rgba(255,255,255,.03); }
+  .cta .ghost:hover { border-color:rgba(242,207,107,.5); }
+  .steps { display:flex; gap:22px; margin-top:38px; padding-top:22px; border-top:1px solid var(--stroke); flex-wrap:wrap; }
+  .steps a { display:inline-flex; align-items:center; gap:9px; color:var(--dim); text-decoration:none; font-size:13px; transition:.2s; }
+  .steps a b { display:grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1px solid var(--stroke2); font:600 11px/1 var(--sans); color:var(--text); transition:.2s; }
+  .steps a:hover { color:var(--text); }
+  .steps a:hover b { border-color:var(--gold); color:var(--gold); }
+  .steps a.done { color:var(--text); }
+  .steps a.done b { background:var(--ok); border-color:var(--ok); color:#0b1a10; font-size:0; }
+  .steps a.done b::after { content:'✓'; font-size:12px; }
+
+  .stage { position:relative; height:560px; }
+  .phone { position:absolute; aspect-ratio:9/16; border-radius:34px; padding:9px; background:linear-gradient(160deg, #2a2620, #0d0c0a 60%);
+    border:1px solid rgba(255,255,255,.12); box-shadow:0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.6) inset; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+  .phone video, .phone img { display:block; width:100%; height:100%; object-fit:cover; border-radius:26px; background:#000; }
+  .phone .cap { position:absolute; left:50%; bottom:-38px; transform:translateX(-50%); white-space:nowrap; font-size:12px; color:var(--dim); }
+  .phone .cap b { color:var(--text); font-weight:600; }
+  .phone.p0 { height:540px; left:50%; top:0; transform:translateX(-50%); z-index:3; }
+  .phone.p1 { height:430px; left:2%; top:70px; transform:rotate(-9deg); z-index:2; opacity:.85; }
+  .phone.p2 { height:430px; right:2%; top:70px; transform:rotate(9deg); z-index:1; opacity:.85; }
+  .phone.p1 .cap, .phone.p2 .cap { display:none; }
+  .phone { cursor:pointer; }
+  .stage:hover .phone.p1 { transform:rotate(-12deg) translateX(-14px); }
+  .stage:hover .phone.p2 { transform:rotate(12deg) translateX(14px); }
+  @media (max-width:980px) { header.hero { grid-template-columns:1fr; } .stage { height:470px; } .phone.p0 { height:450px; } .phone.p1, .phone.p2 { height:360px; } }
+  @media (prefers-reduced-motion: reduce) { .headline em, .eyebrow .pulse { animation:none; } }
 
   /* cards */
   main { display:grid; gap:20px; padding-bottom:150px; }
@@ -39,7 +97,7 @@
   .card h2 .n { font:600 11px/1 var(--sans); color:var(--gold); letter-spacing:.14em; border:1px solid rgba(242,207,107,.35); border-radius:99px; padding:5px 9px; transform:translateY(-4px); }
   .card h2 small { margin-left:auto; font:400 13px var(--sans); color:var(--dim); }
   .two { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  @media (max-width:900px) { .two { grid-template-columns:1fr; } .brand { font-size:48px; } }
+  @media (max-width:900px) { .two { grid-template-columns:1fr; } }
 
   .drop { position:relative; border:1px dashed var(--stroke2); border-radius:16px; padding:34px 20px; text-align:center; color:var(--dim); cursor:pointer; transition:.2s; background:rgba(255,255,255,.015); }
   .drop:hover, .drop.over { border-color:var(--gold); color:var(--text); background:rgba(242,207,107,.04); }
@@ -90,6 +148,20 @@
   .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg, var(--gold), var(--gold2)); transition:width .4s; }
   .log { font:11.5px/1.6 ui-monospace, 'Cascadia Code', Consolas, monospace; color:var(--dim); white-space:pre-wrap; max-height:120px; overflow:auto; margin-top:10px; }
   .err { color:var(--err); }
+  .link { margin-top:12px; }
+  .link .or { display:flex; align-items:center; gap:12px; color:var(--faint); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; }
+  .link .or::before, .link .or::after { content:''; flex:1; height:1px; background:var(--stroke); }
+  .linkrow { display:flex; gap:8px; margin-top:10px; }
+  .linkrow input { flex:1; min-width:0; }
+  .yt { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; font-size:12.5px; color:var(--dim); }
+  .yt.need { padding:12px 14px; border:1px solid rgba(255,80,80,.28); border-radius:12px; background:rgba(255,60,60,.05); color:var(--text); }
+  .yt .ytb { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.16); background:#fff; color:#111; font-weight:600; }
+  .yt .ytb:hover:not(:disabled) { background:#f1f1f1; border-color:#fff; }
+  .yt .ytb svg { width:18px; height:13px; }
+  .yt .ok { color:var(--ok); }
+  .yt a { color:var(--dim); cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+  .yt .spin { width:12px; height:12px; border-radius:50%; border:2px solid var(--stroke2); border-top-color:var(--gold); animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
 
   /* templates */
   .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
@@ -142,10 +214,22 @@
 </style>
 </head>
 <body>
-<header class="wrap">
-  <h1 class="brand">Verse<span>craft</span></h1>
-  <p class="tag">Bring a video and a song, choose the seconds and a style. Every word is timed to the voice and the stressed ones are found for you.</p>
-  <nav class="steps"><a href="#s1" id="st1">1 · Video</a><a href="#s2" id="st2">2 · Song</a><a href="#s3" id="st3">3 · Lyrics</a><a href="#s4" id="st4">4 · Style</a></nav>
+<div class="band" aria-hidden="true"><div class="lane" id="lane1"></div><div class="lane rev" id="lane2"></div></div>
+<nav class="wrap topbar">
+  <a class="logo" href="#">Verse<span>craft</span></a>
+  <div class="toplinks"><a href="#s4">Styles</a><a href="https://github.com/yigiterenyilmaz/versecraft" target="_blank" rel="noopener">GitHub ↗</a></div>
+</nav>
+<header class="wrap hero">
+  <div>
+    <div class="eyebrow"><span class="pulse"></span><span id="tplCount">35</span> styles · runs on your computer</div>
+    <h1 class="headline">Lyric edits that hit <em>every word.</em></h1>
+    <p class="tag">Bring a video and a song, choose the seconds and a style. Each word is timed to the voice, the stressed ones are found for you, and the edit comes out ready to post.</p>
+    <div class="cta"><a class="go" href="#s1">Start an edit ↓</a><a class="ghost" href="#s4">Browse the styles</a></div>
+    <nav class="steps">
+      <a href="#s1" id="st1"><b>1</b>Video</a><a href="#s2" id="st2"><b>2</b>Song</a><a href="#s4" id="st4"><b>3</b>Style</a>
+    </nav>
+  </div>
+  <div class="stage" id="stage"></div>
 </header>
 
 <main class="wrap">
@@ -165,6 +249,10 @@
     <section class="card" id="s2">
       <h2><span class="n">02</span>Song</h2>
       <div class="drop" id="sdrop"><input type="file" accept="audio/*,video/*" id="sfile"><span class="ic">♪</span><span class="lbl"><b>Drop the song</b>: mp3, m4a, wav or a video</span></div>
+      <div class="link"><span class="or">or paste a YouTube link</span>
+        <div class="linkrow"><input type="text" id="slink" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false"><button id="sget">Get the song</button></div>
+        <div class="yt" id="yt"></div>
+      </div>
       <div id="sbox" hidden>
         <div class="wave" id="wave"><canvas id="wcv"></canvas><div class="sel" id="sel"></div><div class="head" id="head"></div></div>
         <div class="row">
@@ -179,30 +267,8 @@
     </section>
   </div>
 
-  <section class="card" id="s3">
-    <h2><span class="n">03</span>Lyrics &amp; timing <small>optional: the render does this by itself</small></h2>
-    <div class="row">
-      <label>artist<input type="text" id="artist" placeholder="from the file name"></label>
-      <label>title<input type="text" id="title" placeholder="from the file name"></label>
-      <label>language<input type="text" id="lang" placeholder="auto" style="width:90px"></label>
-      <button id="alignBtn" disabled>Find the words</button>
-    </div>
-    <details><summary>Use my own lyrics (if they are not on LRCLIB)</summary>
-      <textarea id="lyrics" placeholder="One lyric line per row. The whole song is fine: only the part you chose is used."></textarea>
-    </details>
-    <div class="bar" id="abar" hidden style="margin-top:16px"><i></i></div>
-    <div class="log" id="alog"></div>
-    <div id="wordsBox" hidden>
-      <div class="row" style="margin-top:10px; align-items:center">
-        <span class="hint">Click a word to change how strongly it is stressed.</span>
-        <div class="legend hint"><span><i class="w">plain</i></span><span><i class="w e1">stressed</i></span><span><i class="w e2">strongest</i></span></div>
-      </div>
-      <div class="lines" id="lines"></div>
-    </div>
-  </section>
-
   <section class="card" id="s4">
-    <h2><span class="n">04</span>Style <small>hover to play · click to choose</small></h2>
+    <h2><span class="n">03</span>Style <small>hover to play · click to choose</small></h2>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -243,6 +309,115 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
+
+/* ---------------------------------------------------------------- the moving band: words in the templates' own type, mixed at random */
+(() => {
+  // short, famous lines from rock and metal classics (a few words each)
+  const WORDS = [
+    "Is this the real life", "Mama, just killed a man", "Easy come, easy go", "We are the champions", "We will rock you", "The show must go on",
+    "Another one bites the dust", "Don't stop me now", "I want to break free", "Under pressure", "Who wants to live forever", "I want it all",
+    "Nothing else matters", "Exit light, enter night", "Off to never-never land", "Master of puppets", "Darkness imprisoning me", "Sad but true",
+    "Fade to black", "Seek and destroy", "For whom the bell tolls", "Gimme fuel, gimme fire", "Welcome to the jungle", "Sweet child o' mine",
+    "Knockin' on heaven's door", "Take me down to the paradise city", "Nothing lasts forever", "November rain", "Highway to hell", "Back in black",
+    "Thunderstruck", "You shook me all night long", "Hells bells", "For those about to rock", "Smoke on the water", "Fire in the sky",
+    "Highway star", "Run to the hills", "Fear of the dark", "The number of the beast", "Scream for me", "Aces high",
+    "Here we are now, entertain us", "Come as you are", "Smells like teen spirit", "All apologies", "Something in the way", "With the lights out",
+    "A denial, a denial", "Wish you were here", "We don't need no education", "Shine on you crazy diamond", "Is there anybody out there", "Comfortably numb",
+    "Hey you", "Breathe, breathe in the air", "Another brick in the wall", "Stairway to heaven", "Whole lotta love", "Been a long time",
+    "Ramble on", "Kashmir", "Don't stop believin'", "Just a small town girl", "Whoa, we're halfway there", "Livin' on a prayer",
+    "It's my life", "Wanted dead or alive", "All aboard", "Crazy train", "I am Iron Man", "Generals gathered in their masses",
+    "Mama, I'm coming home", "Paranoid", "Mr. Crowley", "No more tears", "In the end", "I've become so numb",
+    "Crawling in my skin", "I tried so hard", "What I've done", "Wake me up inside", "Bring me to life", "Save me from the nothing",
+    "Let the bodies hit the floor", "Down with the sickness", "Hello darkness, my old friend", "Wake up", "Chop suey", "Why have you forsaken me",
+    "Du hast mich", "Wait and bleed", "Psychosocial", "Paint it black", "I can't get no satisfaction", "Gimme shelter",
+    "Welcome to the Hotel California", "Such a lovely place", "Carry on my wayward son", "Dust in the wind", "Here I go again", "Dream on",
+    "Dream until your dreams come true", "I don't want to miss a thing", "Eye of the tiger", "The final countdown", "I was made for lovin' you", "Rock and roll all nite",
+    "Wind of change", "Rock you like a hurricane", "Still loving you", "Pour some sugar on me", "We're not gonna take it", "Might as well jump",
+    "Hold the line", "Don't fear the reaper", "More than a feeling", "Born to be wild", "Get your motor runnin'", "Come on baby, light my fire",
+    "This is the end", "Riders on the storm", "Break on through", "Purple haze", "'Scuse me while I kiss the sky", "Sweet home Alabama",
+    "Free bird", "Teenage wasteland", "Who are you", "My generation", "Learn to fly", "Everlong",
+    "Times like these", "Under the bridge", "Californication", "Scar tissue", "Supermassive black hole", "Do I wanna know",
+    "Wonderwall", "Don't look back in anger", "Live forever", "I'm a creep, I'm a weirdo", "No alarms and no surprises", "With or without you",
+    "Sunday bloody Sunday", "Wake me up when September ends", "Boulevard of broken dreams", "I walk alone", "Welcome to the Black Parade", "I'm not okay",
+    "Coming out of my cage", "Black hole sun", "Man in the box", "Alive", "Even flow", "Symphony of destruction",
+    "Holy wars", "Raining blood", "Breaking the law", "Painkiller", "Ace of spades", "Holy diver",
+    "Rainbow in the dark", "Nightmare",
+  ];
+  const title = (s) => s.replace(/(^|\s)(\p{L})/gu, (m, sp, c) => sp + c.toUpperCase());
+  // one look per template family: face, size (px), colour and the small touches that make it recognisable
+  const STYLES = [
+    { f: 'Anton', s: 46, up: 1, css: 'color:#8E0D2F;background:#F2E6AE', chip: 1 },
+    { f: 'Anton', s: 46, up: 1, css: 'color:#F2E6AE;background:#2E0C14', chip: 1 },
+    { f: 'Shrikhand', s: 40, up: 1, css: 'color:#D7191F;text-shadow:2px 2px 0 #6E0A0E,4px 4px 0 #6E0A0E' },
+    { f: 'Pinyon Script', s: 50, css: 'color:#F7D61B' },
+    { f: 'Instrument Serif', s: 50, css: 'color:#f3f1ec;font-style:italic' },
+    { f: 'Silkscreen', s: 30, up: 1, css: 'color:#F5D90A;font-weight:700' },
+    { f: 'Oswald', s: 42, css: 'color:#fff;font-weight:700' },
+    { f: 'Fredoka', s: 40, t: 1, arc: 1, css: 'color:#F7A1D8;font-weight:700' },
+    { f: 'Fraunces', s: 36, css: 'color:#F3E7B0;font-weight:700' },
+    { f: 'Inter Tight', s: 40, css: 'font-style:italic;font-weight:800;letter-spacing:-.04em;background:linear-gradient(100deg,#fff 20%,#d6e8ff 45%,#f6d3ff 62%,#fff 85%);-webkit-background-clip:text;background-clip:text;color:transparent' },
+    { f: 'Patrick Hand SC', s: 36, up: 1, css: 'color:#F2E59B;letter-spacing:.04em' },
+    { f: 'Rakkas', s: 46, t: 1, css: 'color:#fff' },
+    { f: 'Bebas Neue', s: 52, up: 1, css: 'color:#F3ECCB' },
+    { f: 'Shadows Into Light Two', s: 40, up: 1, css: 'color:#fff' },
+    { f: 'Cinzel', s: 32, t: 1, css: 'color:#d9d9d9;letter-spacing:.05em' },
+    { f: 'Gloock', s: 46, lo: 1, css: 'color:#E8902A' },
+    { f: 'Cormorant', s: 40, up: 1, css: 'color:#F2CF1D;font-weight:600;letter-spacing:.03em' },
+    { f: 'Pathway Gothic One', s: 46, css: 'color:#DDE6FF;text-shadow:0 0 14px rgba(140,165,255,.75),0 0 3px rgba(200,215,255,.9)' },
+    { f: 'Courier Prime', s: 28, css: 'color:#fff', cursor: 1 },
+    { f: 'Arimo', s: 40, lo: 1, css: 'color:#C0172A;font-weight:700' },
+    { f: 'Archivo Black', s: 42, up: 1, css: 'color:#B3121F' },
+    { f: 'Playfair Display', s: 40, css: 'color:#fff;font-style:italic;font-weight:900' },
+  ];
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  let last = null;
+  const item = (line) => {
+    // a new look every time, never the same one twice in a row
+    let st = pick(STYLES);
+    while (st === last) st = pick(STYLES);
+    last = st;
+    let text = line;
+    if (st.up) text = text.toUpperCase();
+    else if (st.lo) text = text.toLowerCase();
+    else if (st.t) text = title(text);
+    const el = document.createElement('span');
+    el.className = 'bw' + (st.chip ? ' chip' : '');
+    el.style.cssText = `font-family:'${st.f}';font-size:${st.s}px;${st.css}`;
+    if (st.arc) {
+      // bubbly letters bent into a little arc, like the pink template
+      const n = text.length;
+      [...text].forEach((ch, i) => {
+        const a = n > 1 ? i / (n - 1) - 0.5 : 0;
+        const c = document.createElement('span');
+        c.className = 'arc';
+        c.textContent = ch === ' ' ? '\u00a0' : ch;
+        c.style.transform = `translateY(${(a * a * 4 - 0.25) * 0.16}em) rotate(${a * 14}deg)`;
+        el.appendChild(c);
+      });
+    } else el.textContent = text;
+    if (st.cursor) el.insertAdjacentHTML('beforeend', '<span style="display:inline-block;width:.55em;height:1em;margin-left:.1em;background:currentColor;opacity:.85"></span>');
+    return el;
+  };
+  // every line once: shuffled, then dealt to the two lanes, so nothing repeats until the band has gone round
+  const deck = [...WORDS];
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  const fill = (lane, words) => {
+    const half = words.map(item);
+    // the run twice over, so moving it by half its width loops without a seam
+    [...half, ...half.map((e) => e.cloneNode(true))].forEach((e, i) => {
+      if (i) { const d = document.createElement('i'); d.className = 'dot'; lane.appendChild(d); }
+      lane.appendChild(e);
+    });
+    // a closing dot: with it each half is exactly items + dots + gaps, so the loop has no jump
+    const d = document.createElement('i'); d.className = 'dot'; lane.appendChild(d);
+    // a steady reading speed whatever the number of lines (about 70px a second)
+    const pace = () => (lane.style.animationDuration = lane.scrollWidth / 2 / (lane.classList.contains('rev') ? 60 : 72) + 's');
+    pace();
+    document.fonts.ready.then(pace);
+  };
+  fill($('lane1'), deck.filter((_, i) => i % 2 === 0));
+  fill($('lane2'), deck.filter((_, i) => i % 2 === 1));
+})();
 const S = { video: null, song: null, words: null, template: null, duration: 0, peaks: null };
 const fmt = (s) => (+s).toFixed(1).replace(/\.0$/, '') + 's';
 
@@ -281,29 +456,83 @@ dropZone($('vdrop'), $('vfile'), async (f) => {
 });
 $('vnow').onclick = () => ($('vstart').value = $('vplayer').currentTime.toFixed(1));
 
+// a song is in: from a file or from a link, the rest is the same
+function songReady(r, src) {
+  S.song = r; S.duration = r.duration;
+  setDrop($('sdrop'), '✓', `<b>${esc(r.name)}</b> <span class="hint">· click to change</span>`, true);
+  $('splayer').src = '/media/' + r.id;
+  $('sbox').hidden = false;
+  $('from').value = 0; $('to').value = Math.min(15, r.duration).toFixed(1);
+  S.peaks = null; drawSel();
+  decode(src);
+}
 dropZone($('sdrop'), $('sfile'), async (f) => {
   setDrop($('sdrop'), '♪', 'Uploading…', true);
   try {
     const r = await upload(f, (p) => setDrop($('sdrop'), '♪', `Uploading… ${Math.round(p * 100)}%`, true));
-    S.song = r; S.duration = r.duration;
-    setDrop($('sdrop'), '✓', `<b>${esc(r.name)}</b> <span class="hint">· click to change</span>`, true);
-    $('splayer').src = '/media/' + r.id;
-    $('sbox').hidden = false;
-    const guess = r.name.replace(/\.[^.]+$/, '').split(/\s+-\s+/);
-    $('artist').placeholder = guess.length === 2 ? guess[0] : 'artist';
-    $('title').placeholder = guess.length === 2 ? guess[1] : 'title';
-    $('from').value = 0; $('to').value = Math.min(15, r.duration).toFixed(1);
-    S.peaks = null; drawSel();
-    decode(f);
+    songReady(r, f);
   } catch (e) { setDrop($('sdrop'), '!', `<span class="err">${esc(e.message)}</span>`, true); }
   ready();
 });
+async function getLink() {
+  const url = $('slink').value.trim();
+  if (!url) return $('slink').focus();
+  $('sget').disabled = true;
+  setDrop($('sdrop'), '♪', 'Downloading the song…', true);
+  try {
+    const { job } = await post('/api/fetch', { url });
+    let r;
+    for (;;) {
+      const j = await (await fetch('/api/job/' + job)).json();
+      if (j.state === 'done') { r = j.result; break; }
+      if (j.state === 'error') throw new Error(j.error);
+      setDrop($('sdrop'), '♪', `Downloading the song… ${Math.round(j.progress * 100)}%`, true);
+      await new Promise((res) => setTimeout(res, 600));
+    }
+    songReady(r, '/media/' + r.id);
+  } catch (e) {
+    if (/^SIGNIN:/.test(e.message)) {
+      ytNeed = e.message.replace(/^SIGNIN:\s*/, ''); ytRetry = true; ytState.state = 'signed-out'; drawYt();
+      setDrop($('sdrop'), '♪', '<b>Drop the song</b>: mp3, m4a, wav or a video', false);
+    } else setDrop($('sdrop'), '!', `<span class="err">${esc(e.message)}</span>`, true);
+  }
+  $('sget').disabled = false;
+  ready();
+}
+/* "Sign in with YouTube": some songs YouTube only gives to a signed-in account */
+const YT_LOGO = '<svg viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>';
+let ytState = { state: 'signed-out' }, ytNeed = '', ytRetry = false;
+function drawYt() {
+  const b = $('yt');
+  b.className = 'yt' + (ytNeed && ytState.state !== 'signed-in' ? ' need' : '');
+  const st = ytState.state;
+  if (st === 'signed-in') b.innerHTML = `<span class="ok">✓ Signed in with YouTube</span><span>· songs that need an account download too</span><a id="ytout">sign out</a>`;
+  else if (st === 'waiting') b.innerHTML = `<span class="spin"></span><span>A sign-in window is open. Sign in there with your YouTube (Google) account; it closes by itself when you are done.</span>`;
+  else b.innerHTML = `${ytNeed ? `<span>${esc(ytNeed)}</span>` : st === 'error' ? `<span class="err">${esc(ytState.error)}</span>` : '<span>Some songs need a YouTube account.</span>'}<button class="ytb" id="ytin">${YT_LOGO}Sign in with YouTube</button>`;
+  if ($('ytin')) $('ytin').onclick = ytSignIn;
+  if ($('ytout')) $('ytout').onclick = async () => { ytState = await post('/api/youtube/logout', {}); ytNeed = ''; drawYt(); };
+}
+async function ytSignIn() {
+  ytState = await post('/api/youtube/login', {});
+  drawYt();
+  while (ytState.state === 'waiting') {
+    await new Promise((r) => setTimeout(r, 1500));
+    ytState = await (await fetch('/api/youtube')).json();
+  }
+  drawYt();
+  // the link that needed it goes again by itself
+  if (ytState.state === 'signed-in' && ytRetry) { ytRetry = false; ytNeed = ''; drawYt(); getLink(); }
+}
+(async () => { try { ytState = await (await fetch('/api/youtube')).json(); } catch {} drawYt(); })();
+$('sget').onclick = getLink;
+$('slink').onkeydown = (e) => e.key === 'Enter' && getLink();
 
 /* ---------------------------------------------------------------- waveform + range */
-async function decode(file) {
+async function decode(src) {
   try {
     const ac = new (window.AudioContext || window.webkitAudioContext)();
-    const buf = await ac.decodeAudioData(await file.arrayBuffer());
+    const data = typeof src === 'string' ? await (await fetch(src)).arrayBuffer() : await src.arrayBuffer();
+    const buf = await ac.decodeAudioData(data);
     const ch = buf.getChannelData(0), n = 600, step = Math.floor(ch.length / n), peaks = [];
     for (let i = 0; i < n; i++) { let m = 0; for (let j = i * step; j < (i + 1) * step; j += 16) m = Math.max(m, Math.abs(ch[j] || 0)); peaks.push(m); }
     const top = Math.max(...peaks) || 1;
@@ -327,7 +556,7 @@ function drawSel() {
   const a = +$('from').value, b = +$('to').value, d = S.duration || 1;
   $('sel').style.left = (a / d) * 100 + '%'; $('sel').style.width = Math.max(0, (b - a) / d) * 100 + '%';
   $('len').textContent = b > a ? `${(b - a).toFixed(1)} s` : '';
-  S.words = null; $('wordsBox').hidden = true; drawWave(); ready();
+  S.words = null; drawWave(); ready();
 }
 ['from', 'to'].forEach((k) => ($(k).oninput = drawSel));
 window.addEventListener('resize', drawWave);
@@ -366,34 +595,7 @@ async function follow(id, bar, log) {
     await new Promise((r) => setTimeout(r, 700));
   }
 }
-const common = () => ({ song: S.song.id, start: +$('from').value, end: +$('to').value, artist: $('artist').value.trim(), title: $('title').value.trim(), lang: $('lang').value.trim(), lyrics: $('lyrics').value.trim() });
-
-$('alignBtn').onclick = async () => {
-  $('alignBtn').disabled = true; $('wordsBox').hidden = true;
-  try {
-    const { job } = await post('/api/align', common());
-    S.words = await follow(job, $('abar'), $('alog'));
-    $('alog').textContent = `✓ ${S.words.lines.reduce((s, l) => s + l.words.length, 0)} words · lyrics: ${S.words.lyricsSource}` + (S.words.warnings || []).map((w) => '\n! ' + w).join('');
-    showWords();
-  } catch (e) { $('alog').innerHTML += `\n<span class="err">✗ ${esc(e.message)}</span>`; }
-  ready();
-};
-function showWords() {
-  const box = $('lines'); box.innerHTML = '';
-  S.words.lines.forEach((l) => {
-    const row = document.createElement('div'); row.className = 'ln';
-    row.innerHTML = `<span class="t">${l.start.toFixed(1)}s</span>`;
-    l.words.forEach((w) => {
-      const s = document.createElement('span');
-      const paint = () => (s.className = `w e${w.emph}${w.held ? ' held' : ''}`);
-      s.textContent = w.text; s.title = `${w.start.toFixed(2)}–${w.end.toFixed(2)} s`; paint();
-      s.onclick = () => { w.emph = (w.emph + 1) % 3; paint(); };
-      row.appendChild(s);
-    });
-    box.appendChild(row);
-  });
-  $('wordsBox').hidden = false;
-}
+const common = () => ({ song: S.song.id, start: +$('from').value, end: +$('to').value });
 
 /* ---------------------------------------------------------------- templates */
 const MOODS = {
@@ -405,8 +607,38 @@ const MOODS = {
   'Paper': ['30'],
 };
 let mood = 'All';
+/* three phones play template previews; every few seconds the front one changes style */
+function heroPhones(list) {
+  const stage = $('stage');
+  const order = [...list].sort(() => Math.random() - 0.5);
+  let k = 0;
+  const phones = [0, 1, 2].map((i) => {
+    const ph = document.createElement('div');
+    ph.className = 'phone p' + i;
+    ph.innerHTML = '<video muted loop playsinline autoplay></video><div class="cap"></div>';
+    stage.appendChild(ph);
+    return ph;
+  });
+  const show = (ph, t) => {
+    const v = ph.querySelector('video');
+    v.poster = '/previews/' + t.id + '.jpg';
+    v.src = '/previews/' + t.id + '.mp4';
+    v.play().catch(() => undefined);
+    ph.querySelector('.cap').innerHTML = 'Now playing <b>' + t.id.slice(0, 2) + ' · ' + t.name + '</b>';
+    ph.onclick = () => pickTemplate && pickTemplate(t.id);
+  };
+  phones.forEach((ph) => show(ph, order[k++ % order.length]));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(() => {
+    if (document.hidden) return;
+    show(phones[(k % 3)], order[k++ % order.length]);
+  }, 3800);
+}
+let pickTemplate = null;
 (async () => {
   const list = await (await fetch('/api/templates')).json();
+  $('tplCount').textContent = list.length;
+  heroPhones(list);
   const grid = $('grid');
   const chips = $('chips');
   ['All', ...Object.keys(MOODS)].forEach((m) => {
@@ -416,7 +648,7 @@ let mood = 'All';
   });
   list.forEach((t) => {
     const num = t.id.slice(0, 2);
-    const card = document.createElement('div'); card.className = 'tpl'; card.dataset.num = num;
+    const card = document.createElement('div'); card.className = 'tpl'; card.dataset.num = num; card.dataset.id = t.id;
     card.innerHTML = `<img loading="lazy" src="/previews/${t.id}.jpg" alt=""><video muted loop playsinline preload="none"></video>
       <span class="play">▶ PREVIEW</span><span class="check">✓</span>
       <div class="meta"><div class="num">Nº ${num}</div><div class="nm">${esc(t.name)}</div><div class="ds">${esc(t.description)}</div></div>`;
@@ -434,6 +666,14 @@ let mood = 'All';
     };
     grid.appendChild(card);
   });
+  // a phone in the hero picks its style and brings you to it
+  pickTemplate = (id) => {
+    const card = grid.querySelector(`.tpl[data-id="${id}"]`);
+    if (!card) return;
+    if (card.hidden) { mood = 'All'; chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x.textContent === 'All')); filter(); }
+    card.click();
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
   function filter() { grid.querySelectorAll('.tpl').forEach((c) => (c.hidden = mood !== 'All' && !MOODS[mood].includes(c.dataset.num))); }
 })();
 
@@ -441,13 +681,12 @@ let mood = 'All';
 function setSum(id, text) { const b = $(id); b.textContent = text || b.dataset.empty || ''; b.classList.toggle('no', !text); }
 function ready() {
   const range = +$('to').value > +$('from').value;
-  $('alignBtn').disabled = !S.song || !range;
   $('renderBtn').disabled = !(S.video && S.song && S.template && range);
   setSum('sumV', S.video && S.video.name); setSum('sumS', S.song && S.song.name);
   setSum('sumR', S.song && range ? `${fmt($('from').value)} – ${fmt($('to').value)}` : '');
   setSum('sumT', S.template && `${S.template.id.slice(0, 2)} · ${S.template.name}`);
   $('st1').classList.toggle('done', !!S.video); $('st2').classList.toggle('done', !!S.song);
-  $('st3').classList.toggle('done', !!S.words); $('st4').classList.toggle('done', !!S.template);
+  $('st4').classList.toggle('done', !!S.template);
 }
 ['sumV', 'sumS', 'sumR', 'sumT'].forEach((id) => ($(id).dataset.empty = $(id).textContent));
 $('renderBtn').onclick = async () => {

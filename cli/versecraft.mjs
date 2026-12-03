@@ -8,6 +8,7 @@ const HELP = `versecraft — aesthetic lyric edits from any video + song
 
 usage:
   versecraft render --video clip.mp4 --song song.mp3 --start 45 --end 72 --template 07-typewriter-serif [options]
+                  (--song can also be a YouTube link: --song "https://youtu.be/…")
   versecraft templates            list the templates
   versecraft ui                   open the web interface
 

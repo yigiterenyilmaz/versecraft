@@ -64,16 +64,21 @@ npm run ui
 It opens `http://127.0.0.1:4747`.
 
 1. Drop a video.
-2. Drop a song. Drag across the waveform to pick the part you want.
-3. Optional: press **Find the words and their timing** to check the lyrics. Click a word to change how strongly it is stressed.
-4. Pick a template.
-5. Press **Make the edit** and download the mp4.
+2. Drop a song, or paste a YouTube link and press **Get the song**. Drag across the waveform to pick the part you want.
+3. Pick a template.
+4. Press **Make the edit** and download the mp4. The lyrics, their timing and the stressed words are found on the way.
+
+#### Songs from a YouTube link
+
+The song is downloaded with [yt-dlp](https://github.com/yt-dlp/yt-dlp), installed by `npm run setup`. YouTube sometimes keeps a song behind a signed-in account. Then the page shows **Sign in with YouTube**: it opens a separate Chrome or Edge window with a profile of its own, you sign in there, and the window closes by itself once you are in. Your session is saved only on your computer, in the Versecraft cache (`youtube-cookies.txt`), and **sign out** deletes it. Download only what you have the right to use; YouTube's terms apply.
 
 ### In the terminal
 
 ```bash
 npx versecraft render --video clip.mp4 --song "Artist - Title.mp3" --start 61 --end 78 --template 07
 ```
+
+`--song` can also be a link: `--song "https://www.youtube.com/watch?v=…"`.
 
 | option | |
 |---|---|
